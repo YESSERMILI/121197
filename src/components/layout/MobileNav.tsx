@@ -2,7 +2,7 @@
 "use client";
 
 import Link from 'next/link';
-import { Home, Search, Heart, LayoutDashboard, User } from 'lucide-react';
+import { Home, Search, Heart, LayoutDashboard, User, ShieldAlert } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 
@@ -11,9 +11,9 @@ export function MobileNav() {
 
   const items = [
     { icon: Home, label: 'Feed', href: '/' },
-    { icon: Search, label: 'Discover', href: '/search' },
-    { icon: Heart, label: 'Saved', href: '/favorites' },
-    { icon: LayoutDashboard, label: 'Owner', href: '/dashboard' },
+    { icon: Search, label: 'Search', href: '/' },
+    { icon: Heart, label: 'Saved', href: '/dashboard' },
+    { icon: LayoutDashboard, label: 'Portal', href: '/dashboard' },
     { icon: User, label: 'Profile', href: '/auth' },
   ];
 
