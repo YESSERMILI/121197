@@ -2,7 +2,7 @@
 
 import { Slider } from '@/components/ui/slider';
 import { useState, useEffect, useRef } from 'react';
-import { RotateCcw, Building2, MapPin, Sparkles, Bed, Bath } from 'lucide-react';
+import { RotateCcw, Building2, MapPin, Bed, Bath } from 'lucide-react';
 
 interface FilterSidebarProps {
   onFilterChange: (filters: { 
@@ -48,37 +48,30 @@ export function FilterSidebar({ onFilterChange }: FilterSidebarProps) {
     setSelectedBuildingId('all');
   };
 
-  const HUBS = [
-    { id: 'b1', name: 'Azure Heights', icon: Building2 },
-    { id: 'b2', name: 'Palm Residence', icon: MapPin },
-    { id: 'b3', name: 'Skyline Plaza', icon: Sparkles },
-  ];
-
   return (
-    <div className="flex flex-col h-full space-y-10 pr-4 animate-in fade-in slide-in-from-left-4 duration-700">
-      <div className="flex items-center justify-between mb-4">
-        <h2 className="text-4xl font-headline font-black text-primary tracking-tighter">Filters</h2>
+    <div className="flex flex-col h-full space-y-8 pr-2">
+      <div className="flex items-center justify-between">
+        <h2 className="text-xl font-headline font-bold text-primary">Filters</h2>
         <button 
           onClick={resetFilters}
-          className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground hover:text-secondary transition-all"
+          className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground hover:text-secondary flex items-center gap-1.5"
         >
-          <RotateCcw className="w-4 h-4" />
-          RESET
+          <RotateCcw className="w-3 h-3" />
+          Reset
         </button>
       </div>
 
-      {/* Transaction Type */}
-      <div className="space-y-4">
-        <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/40">Transaction</h3>
-        <div className="flex p-2 bg-slate-50/80 rounded-[1.75rem] h-20 shadow-inner">
+      <div className="space-y-3">
+        <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">Property Type</label>
+        <div className="flex p-1 bg-slate-100 rounded-xl h-12">
           {['all', 'rent', 'sale'].map((t) => (
             <button
               key={t}
               onClick={() => setActiveType(t)}
-              className={`flex-1 rounded-[1.25rem] text-[10px] font-black uppercase tracking-[0.2em] transition-all duration-500 ${
+              className={`flex-1 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all ${
                 activeType === t 
-                  ? 'bg-white text-primary shadow-xl scale-[1.05] z-10' 
-                  : 'text-muted-foreground/30 hover:text-muted-foreground'
+                  ? 'bg-white text-primary shadow-sm' 
+                  : 'text-muted-foreground hover:text-primary'
               }`}
             >
               {t}
@@ -87,36 +80,31 @@ export function FilterSidebar({ onFilterChange }: FilterSidebarProps) {
         </div>
       </div>
 
-      {/* Price Slider */}
-      <div className="space-y-6">
-        <div className="flex justify-between items-end">
-          <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/40">Max Budget</h3>
-          <span className="text-2xl font-black text-secondary tracking-tighter">${priceMax.toLocaleString()}</span>
+      <div className="space-y-4">
+        <div className="flex justify-between">
+          <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">Max Budget</label>
+          <span className="text-sm font-bold text-primary">${priceMax.toLocaleString()}</span>
         </div>
         <Slider 
           value={[priceMax]} 
           max={10000000} 
           step={100000}
           onValueChange={(vals) => setPriceMax(vals[0])}
-          className="cursor-pointer py-4"
         />
       </div>
 
-      {/* Room Selection Grid */}
-      <div className="grid grid-cols-2 gap-8">
-        <div className="space-y-4">
-          <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/40 flex items-center gap-2">
-            <Bed className="w-4 h-4" /> Beds
-          </h3>
-          <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-2 gap-4">
+        <div className="space-y-3">
+          <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">Beds</label>
+          <div className="grid grid-cols-2 gap-1.5">
             {['Any', '1', '2', '3+'].map((num) => (
               <button 
                 key={num} 
                 onClick={() => setBedrooms(num)}
-                className={`rounded-[1.25rem] h-14 text-[10px] font-black uppercase tracking-[0.2em] transition-all border ${
+                className={`rounded-lg h-9 text-[10px] font-bold uppercase border transition-all ${
                   bedrooms === num 
-                    ? 'bg-primary text-white border-primary shadow-xl' 
-                    : 'bg-white text-muted-foreground/40 border-slate-100 hover:border-secondary/20'
+                    ? 'bg-primary text-white border-primary' 
+                    : 'bg-white text-muted-foreground border-slate-100 hover:border-slate-200'
                 }`}
               >
                 {num}
@@ -124,19 +112,17 @@ export function FilterSidebar({ onFilterChange }: FilterSidebarProps) {
             ))}
           </div>
         </div>
-        <div className="space-y-4">
-          <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/40 flex items-center gap-2">
-            <Bath className="w-4 h-4" /> Baths
-          </h3>
-          <div className="grid grid-cols-2 gap-2">
+        <div className="space-y-3">
+          <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">Baths</label>
+          <div className="grid grid-cols-2 gap-1.5">
             {['Any', '1', '2', '3+'].map((num) => (
               <button 
                 key={num} 
                 onClick={() => setBathrooms(num)}
-                className={`rounded-[1.25rem] h-14 text-[10px] font-black uppercase tracking-[0.2em] transition-all border ${
+                className={`rounded-lg h-9 text-[10px] font-bold uppercase border transition-all ${
                   bathrooms === num 
-                    ? 'bg-primary text-white border-primary shadow-xl' 
-                    : 'bg-white text-muted-foreground/40 border-slate-100 hover:border-secondary/20'
+                    ? 'bg-primary text-white border-primary' 
+                    : 'bg-white text-muted-foreground border-slate-100 hover:border-slate-200'
                 }`}
               >
                 {num}
@@ -146,49 +132,17 @@ export function FilterSidebar({ onFilterChange }: FilterSidebarProps) {
         </div>
       </div>
 
-      {/* Surface Slider */}
-      <div className="space-y-6">
-        <div className="flex justify-between items-end">
-          <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/40">Max Area</h3>
-          <span className="text-2xl font-black text-secondary tracking-tighter">{surfaceMax} m²</span>
+      <div className="space-y-4">
+        <div className="flex justify-between">
+          <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">Max Area</label>
+          <span className="text-sm font-bold text-primary">{surfaceMax} m²</span>
         </div>
         <Slider 
           value={[surfaceMax]} 
           max={500} 
           step={10}
           onValueChange={(vals) => setSurfaceMax(vals[0])}
-          className="cursor-pointer py-4"
         />
-      </div>
-
-      {/* Building Hubs */}
-      <div className="space-y-4 pb-12">
-        <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground/40">Building Hubs</h3>
-        <div className="space-y-3">
-          {HUBS.map((loc) => (
-            <button 
-              key={loc.id} 
-              onClick={() => setSelectedBuildingId(selectedBuildingId === loc.id ? 'all' : loc.id)}
-              className={`w-full flex items-center p-4 rounded-[1.5rem] border transition-all text-left ${
-                selectedBuildingId === loc.id 
-                  ? 'bg-white border-secondary shadow-xl scale-[1.02] z-10' 
-                  : 'bg-white border-slate-100 hover:border-secondary/20 shadow-sm'
-              }`}
-            >
-              <div className={`w-12 h-12 rounded-2xl flex items-center justify-center mr-5 transition-colors ${
-                selectedBuildingId === loc.id ? 'bg-secondary text-white' : 'bg-slate-50 text-slate-300'
-              }`}>
-                <loc.icon className="w-6 h-6" />
-              </div>
-              <div>
-                <p className={`text-[11px] font-black uppercase tracking-[0.2em] ${
-                  selectedBuildingId === loc.id ? 'text-primary' : 'text-primary/40'
-                }`}>{loc.name}</p>
-                <p className="text-[9px] font-black text-muted-foreground/30 uppercase tracking-[0.1em] mt-1">Verified Hub</p>
-              </div>
-            </button>
-          ))}
-        </div>
       </div>
     </div>
   );
