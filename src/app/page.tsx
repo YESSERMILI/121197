@@ -1,69 +1,236 @@
 
-import { Navbar } from '@/components/layout/Navbar';
-import { ListingCard } from '@/components/listings/ListingCard';
-import { LISTINGS } from '@/app/lib/mock-data';
-import { FilterSidebar } from '@/components/search/FilterSidebar';
-import { MobileNav } from '@/components/layout/MobileNav';
-import { SlidersHorizontal, ArrowUpDown } from 'lucide-react';
+"use client";
+
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { toast } from '@/hooks/use-toast';
+import { 
+  Smartphone, 
+  ShieldCheck, 
+  Loader2, 
+  User, 
+  Home, 
+  ShieldAlert,
+  ChevronRight,
+  ArrowLeft
+} from 'lucide-react';
+import { cn } from '@/lib/utils';
 
-export default function Home() {
-  return (
-    <div className="min-h-screen bg-[#FDFDFD]">
-      <Navbar />
+type AuthRole = 'visitor' | 'owner' | 'admin';
+
+export default function LoginGateway() {
+  const [role, setRole] = useState<AuthRole | null>(null);
+  const [step, setStep] = useState<'role' | 'phone' | 'otp'>('role');
+  const [phone, setPhone] = useState('');
+  const [otp, setOtp] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const router = useRouter();
+
+  const handleRoleSelect = (selectedRole: AuthRole) => {
+    setRole(selectedRole);
+    setStep('phone');
+  };
+
+  const handleSendOtp = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!phone) return;
+    setIsLoading(true);
+    // Mocking OTP send
+    setTimeout(() => {
+      setIsLoading(false);
+      setStep('otp');
+      toast({ title: "OTP Sent", description: `A 6-digit code has been sent to ${phone}` });
+    }, 1200);
+  };
+
+  const handleVerify = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!otp) return;
+    setIsLoading(true);
+    
+    // Mocking verification and role-based redirect
+    setTimeout(() => {
+      setIsLoading(false);
+      toast({ title: "Authenticated", description: "Welcome to NexKey Real Estate Platform." });
       
-      <main className="pt-[72px] max-w-[1440px] mx-auto px-4 md:px-6 flex gap-10">
-        {/* Desktop Filter Sidebar */}
-        <aside className="hidden lg:block w-[300px] sticky top-[72px] h-[calc(100vh-72px)] py-10 overflow-y-auto border-r border-accent/50 pr-8 scrollbar-hide">
-          <FilterSidebar />
-        </aside>
+      switch(role) {
+        case 'visitor':
+          router.push('/listings');
+          break;
+        case 'owner':
+          router.push('/dashboard');
+          break;
+        case 'admin':
+          router.push('/admin');
+          break;
+        default:
+          router.push('/listings');
+      }
+    }, 1500);
+  };
 
-        {/* Listings Feed */}
-        <div className="flex-1 py-10 pb-24 lg:pb-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-            <div>
-              <p className="text-[11px] font-black uppercase tracking-[0.2em] text-secondary mb-2">Discovery</p>
-              <h1 className="text-3xl md:text-4xl font-headline font-black text-primary tracking-tighter">
-                Available Properties
-                <span className="text-muted-foreground/30 font-light ml-3">/ {LISTINGS.length} units</span>
-              </h1>
+  return (
+    <div className="min-h-screen bg-[#F8FAFC] flex flex-col items-center justify-center p-4">
+      <div className="w-full max-w-[420px] bg-white rounded-[40px] shadow-[0_20px_80px_rgba(0,0,0,0.06)] border border-accent/50 p-8 md:p-10 relative overflow-hidden">
+        
+        {/* Logo Section */}
+        <div className="flex flex-col items-center mb-10 text-center">
+          <div className="w-14 h-14 bg-primary rounded-2xl flex items-center justify-center mb-4">
+            <span className="text-white font-headline text-2xl font-bold">N</span>
+          </div>
+          <h1 className="text-3xl font-headline font-black text-primary tracking-tighter">NexKey</h1>
+          <p className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground mt-1">Real Estate Platform</p>
+        </div>
+
+        {step === 'role' && (
+          <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <div className="text-center mb-8">
+              <h2 className="text-2xl font-headline font-black text-primary mb-2">Welcome Back</h2>
+              <p className="text-sm font-medium text-muted-foreground">Select your identity to continue</p>
             </div>
             
-            <div className="flex items-center gap-3">
-              <Button variant="outline" className="rounded-xl border-accent h-11 px-4 gap-2 text-sm font-bold md:hidden">
-                <SlidersHorizontal className="w-4 h-4" />
-                Filters
-              </Button>
-              <div className="flex items-center gap-2 px-4 h-11 bg-accent/50 rounded-xl text-xs font-black text-primary cursor-pointer hover:bg-accent transition-colors">
-                <ArrowUpDown className="w-4 h-4 text-secondary" />
-                SORT: NEWEST FIRST
-              </div>
+            <div className="space-y-3">
+              <RoleCard 
+                icon={User} 
+                title="Visitor / Buyer" 
+                desc="Search apartments & save favorites"
+                onClick={() => handleRoleSelect('visitor')}
+              />
+              <RoleCard 
+                icon={Home} 
+                title="Property Owner" 
+                desc="Manage listings & receive leads"
+                onClick={() => handleRoleSelect('owner')}
+              />
+              <RoleCard 
+                icon={ShieldAlert} 
+                title="Administrator" 
+                desc="Full system control & approvals"
+                onClick={() => handleRoleSelect('admin')}
+              />
             </div>
           </div>
+        )}
 
-          {/* Listings Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-8">
-            {LISTINGS.map((listing) => (
-              <ListingCard key={listing.id} listing={listing} />
-            ))}
-          </div>
-
-          {/* Empty State */}
-          {LISTINGS.length === 0 && (
-            <div className="flex flex-col items-center justify-center py-32 text-center">
-              <div className="w-24 h-24 bg-accent rounded-full flex items-center justify-center mb-6">
-                <span className="text-4xl">🏢</span>
+        {step === 'phone' && (
+          <form onSubmit={handleSendOtp} className="space-y-8 animate-in fade-in slide-in-from-right-4 duration-500">
+            <button 
+              type="button" 
+              onClick={() => setStep('role')}
+              className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors"
+            >
+              <ArrowLeft className="w-4 h-4" /> Back to roles
+            </button>
+            
+            <div className="text-center">
+              <div className="w-16 h-16 bg-accent rounded-3xl flex items-center justify-center mx-auto mb-6">
+                <Smartphone className="w-8 h-8 text-secondary" />
               </div>
-              <h3 className="text-2xl font-headline font-black text-primary">No matching properties</h3>
-              <p className="text-muted-foreground font-medium mt-2">Try broadening your search criteria or adjusting filters.</p>
-              <Button className="mt-8 rounded-xl px-8 h-12 font-bold bg-primary text-white">Reset All Filters</Button>
+              <h2 className="text-2xl font-headline font-black text-primary mb-2">Phone Security</h2>
+              <p className="text-sm font-medium text-muted-foreground leading-relaxed">
+                Enter your mobile number to receive a secure access code.
+              </p>
             </div>
-          )}
+
+            <div className="space-y-2">
+              <Label className="text-[10px] font-black uppercase tracking-[0.2em] ml-1 text-primary">Phone Number</Label>
+              <div className="relative">
+                <span className="absolute left-6 top-1/2 -translate-y-1/2 text-lg font-black text-primary/40">+1</span>
+                <Input 
+                  type="tel" 
+                  placeholder="555-000-0000" 
+                  className="bg-accent/50 border-none h-16 rounded-2xl pl-16 text-lg font-black shadow-sm"
+                  value={phone}
+                  onChange={e => setPhone(e.target.value)}
+                  required
+                />
+              </div>
+            </div>
+
+            <Button 
+              className="w-full h-16 rounded-3xl bg-primary text-white font-black text-lg gap-3 shadow-2xl shadow-primary/10"
+              disabled={isLoading}
+            >
+              {isLoading ? <Loader2 className="w-6 h-6 animate-spin" /> : 'Send OTP'}
+              <ChevronRight className="w-5 h-5" />
+            </Button>
+          </form>
+        )}
+
+        {step === 'otp' && (
+          <form onSubmit={handleVerify} className="space-y-8 animate-in fade-in slide-in-from-right-4 duration-500">
+             <button 
+              type="button" 
+              onClick={() => setStep('phone')}
+              className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors"
+            >
+              <ArrowLeft className="w-4 h-4" /> Use different number
+            </button>
+
+            <div className="text-center">
+              <div className="w-16 h-16 bg-green-50 rounded-3xl flex items-center justify-center mx-auto mb-6">
+                <ShieldCheck className="w-8 h-8 text-green-500" />
+              </div>
+              <h2 className="text-2xl font-headline font-black text-primary mb-2">Verify Identity</h2>
+              <p className="text-sm font-medium text-muted-foreground">
+                Sent to {phone}
+              </p>
+            </div>
+
+            <div className="space-y-2">
+              <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-center w-full block text-primary">Verification Code</Label>
+              <Input 
+                type="text" 
+                maxLength={6}
+                placeholder="000000" 
+                className="bg-accent/50 border-none h-20 rounded-2xl text-center text-4xl font-black tracking-[0.5em] focus:ring-secondary/20"
+                value={otp}
+                onChange={e => setOtp(e.target.value)}
+                autoFocus
+                required
+              />
+            </div>
+
+            <Button 
+              className="w-full h-16 rounded-3xl bg-secondary text-white font-black text-lg shadow-2xl shadow-secondary/20"
+              disabled={isLoading}
+            >
+              {isLoading ? <Loader2 className="w-6 h-6 animate-spin" /> : 'Verify & Login'}
+            </Button>
+            
+            <p className="text-center text-xs font-bold text-muted-foreground">
+              Didn't receive code? <button type="button" className="text-secondary underline underline-offset-4">Resend</button>
+            </p>
+          </form>
+        )}
+
+        <div className="mt-12 pt-10 border-t border-accent text-center">
+          <p className="text-[9px] text-muted-foreground/50 font-black uppercase tracking-[0.3em]">
+            Secured by NexKey Identity v2.0
+          </p>
         </div>
-      </main>
-
-      {/* Mobile Navigation */}
-      <MobileNav />
+      </div>
     </div>
+  );
+}
+
+function RoleCard({ icon: Icon, title, desc, onClick }: any) {
+  return (
+    <button 
+      onClick={onClick}
+      className="w-full flex items-center gap-6 p-6 rounded-[24px] border border-accent hover:border-secondary/30 hover:bg-secondary/5 hover:scale-[1.02] active:scale-[0.98] transition-all text-left group"
+    >
+      <div className="w-12 h-12 rounded-2xl bg-accent group-hover:bg-white flex items-center justify-center shrink-0 transition-colors shadow-sm">
+        <Icon className="w-6 h-6 text-primary group-hover:text-secondary" />
+      </div>
+      <div>
+        <h3 className="font-headline font-black text-primary leading-tight">{title}</h3>
+        <p className="text-[11px] font-medium text-muted-foreground mt-0.5">{desc}</p>
+      </div>
+      <ChevronRight className="w-5 h-5 ml-auto text-accent-foreground/20 group-hover:text-secondary group-hover:translate-x-1 transition-all" />
+    </button>
   );
 }

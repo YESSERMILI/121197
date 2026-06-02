@@ -9,13 +9,30 @@ import { cn } from '@/lib/utils';
 export function MobileNav() {
   const pathname = usePathname();
 
-  const items = [
-    { icon: Home, label: 'Feed', href: '/' },
-    { icon: Search, label: 'Search', href: '/' },
-    { icon: Heart, label: 'Saved', href: '/dashboard' },
-    { icon: LayoutDashboard, label: 'Portal', href: '/dashboard' },
-    { icon: User, label: 'Profile', href: '/auth' },
+  if (pathname === '/') return null;
+
+  const isAdmin = pathname.startsWith('/admin');
+  const isOwner = pathname.startsWith('/dashboard');
+
+  const visitorItems = [
+    { icon: Search, label: 'Search', href: '/listings' },
+    { icon: Heart, label: 'Saved', href: '/listings' },
+    { icon: User, label: 'Profile', href: '/listings' },
   ];
+
+  const ownerItems = [
+    { icon: LayoutDashboard, label: 'Dashboard', href: '/dashboard' },
+    { icon: Search, label: 'Market', href: '/listings' },
+    { icon: User, label: 'Account', href: '/dashboard' },
+  ];
+
+  const adminItems = [
+    { icon: ShieldAlert, label: 'Admin', href: '/admin' },
+    { icon: Search, label: 'Market', href: '/listings' },
+    { icon: User, label: 'Profile', href: '/admin' },
+  ];
+
+  const items = isAdmin ? adminItems : (isOwner ? ownerItems : visitorItems);
 
   return (
     <div className="lg:hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-md">
