@@ -256,15 +256,15 @@ export default function AdminDashboard() {
                     </Badge>
                   </div>
                   <h2 className="text-6xl font-headline font-bold text-[#0F172A] tracking-tighter leading-tight">{selectedListing.title}</h2>
-                  <div className="flex flex-wrap items-center gap-6 text-[11px] font-bold text-slate-400 uppercase tracking-[0.2em]">
-                    <span className="flex items-center gap-2">
-                      <MapPin className="w-4 h-4 text-secondary" /> 
+                  <div className="flex flex-col gap-4">
+                    <div className="flex items-center gap-2 text-[11px] font-bold text-secondary uppercase tracking-[0.2em]">
+                      <MapPin className="w-4 h-4" /> 
                       {selectedListing.building}, Unit #{selectedListing.unit}
-                    </span>
-                    <span className="flex items-center gap-2">
-                      <Circle className="w-2 h-2 fill-slate-100 text-slate-100" />
-                      Submitted by <span className="text-[#0F172A] font-black">{selectedListing.owner}</span>
-                    </span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <Circle className="w-1.5 h-1.5 fill-slate-300 text-slate-300" />
+                      <span className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.4em]">Submitted by <span className="text-[#0F172A]">{selectedListing.owner}</span></span>
+                    </div>
                   </div>
                 </div>
                 <div className="w-56 h-40 relative rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white shrink-0 -mt-2">
@@ -273,8 +273,8 @@ export default function AdminDashboard() {
               </div>
 
               {/* Spec Grid: Signature Light Gray Section */}
-              <div className="px-14 pb-8">
-                <div className="grid grid-cols-4 gap-6 p-10 bg-slate-50 rounded-[3rem] border border-slate-50">
+              <div className="px-14 pb-10">
+                <div className="grid grid-cols-4 gap-6 p-10 bg-slate-50 rounded-[3rem] border border-slate-50/50">
                   <SpecItem icon={Bed} value={`${selectedListing.bedrooms} BR`} label="Bedrooms" />
                   <SpecItem icon={Bath} value={`${selectedListing.bathrooms} BA`} label="Bathrooms" />
                   <SpecItem icon={Maximize} value={`${selectedListing.area} m²`} label="Surface" />
@@ -283,20 +283,20 @@ export default function AdminDashboard() {
               </div>
 
               {/* Description & Amenities: Split Layout */}
-              <div className="px-14 pb-12 grid grid-cols-2 gap-16 flex-1 overflow-hidden">
-                <div className="space-y-4">
+              <div className="px-14 pb-12 grid grid-cols-2 gap-16 overflow-hidden">
+                <div className="space-y-5">
                   <div className="flex items-center gap-4">
                     <div className="w-10 h-10 rounded-2xl bg-slate-50 flex items-center justify-center">
                       <Info className="w-5 h-5 text-[#0F172A]" />
                     </div>
                     <h4 className="text-xl font-bold text-[#0F172A] tracking-tight">Property Summary</h4>
                   </div>
-                  <p className="text-lg text-slate-500 leading-relaxed font-medium line-clamp-4">
+                  <p className="text-lg text-slate-500 leading-relaxed font-medium line-clamp-3">
                     {selectedListing.description}
                   </p>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-5">
                   <div className="flex items-center gap-4">
                     <div className="w-10 h-10 rounded-2xl bg-slate-50 flex items-center justify-center">
                       <CheckCircle2 className="w-5 h-5 text-[#0F172A]" />
@@ -314,7 +314,7 @@ export default function AdminDashboard() {
               </div>
 
               {/* Footer: Price & Signature Buttons */}
-              <div className="px-14 py-12 bg-white border-t border-slate-50 flex items-center justify-between">
+              <div className="px-14 py-12 bg-white border-t border-slate-50 flex items-center justify-between mt-auto">
                 <div className="flex flex-col">
                   <span className="text-[10px] text-slate-400 font-bold uppercase tracking-[0.4em] mb-2">Valuation Breakdown</span>
                   <div className="flex items-baseline gap-2">
@@ -322,7 +322,7 @@ export default function AdminDashboard() {
                       ${selectedListing.price.toLocaleString()}
                     </span>
                     <span className="text-xl text-slate-400 font-bold uppercase tracking-widest">
-                      {selectedListing.type === 'rent' ? '/mo' : 'total'}
+                      {selectedListing.type === 'rent' ? '/MO' : 'TOTAL'}
                     </span>
                   </div>
                 </div>
@@ -331,7 +331,7 @@ export default function AdminDashboard() {
                   <Button 
                     variant="outline"
                     onClick={() => handleAction(selectedListing.id, 'reject')}
-                    className="rounded-full border-2 border-slate-100 text-[#EF4444] hover:bg-red-50 hover:border-red-200 h-24 px-12 font-bold text-[13px] uppercase tracking-[0.3em] gap-3 shadow-sm transition-all"
+                    className="rounded-full border-2 border-slate-50 text-[#EF4444] hover:bg-red-50 hover:border-red-200 h-24 px-12 font-bold text-[13px] uppercase tracking-[0.3em] gap-3 shadow-sm transition-all"
                   >
                     <XCircle className="w-6 h-6" /> Reject
                   </Button>
@@ -356,7 +356,7 @@ export default function AdminDashboard() {
 function SpecItem({ icon: Icon, value, label }: { icon: any, value: string, label: string }) {
   return (
     <div className="flex flex-col items-center">
-      <div className="w-16 h-16 rounded-[1.25rem] bg-white flex items-center justify-center mb-4 text-[#0F172A] shadow-sm border border-slate-50">
+      <div className="w-16 h-16 rounded-[1.25rem] bg-white flex items-center justify-center mb-4 text-[#0F172A] shadow-sm border border-slate-50/50">
         <Icon className="w-8 h-8 stroke-[1.5]" />
       </div>
       <p className="text-3xl font-black text-[#0F172A] tracking-tighter">{value}</p>
