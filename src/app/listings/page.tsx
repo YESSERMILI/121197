@@ -25,6 +25,8 @@ export default function ListingsFeed() {
     type: 'all',
     priceMax: 10000000,
     bedrooms: 'Any',
+    bathrooms: 'Any',
+    surfaceMax: 500,
     buildingId: 'all'
   });
 
@@ -46,12 +48,19 @@ export default function ListingsFeed() {
       
       const matchesType = filters.type === 'all' || listing.type === filters.type;
       const matchesPrice = listing.price <= filters.priceMax;
+      const matchesSurface = listing.surface <= filters.surfaceMax;
+      
       const matchesBedrooms = 
         filters.bedrooms === 'Any' || 
         (filters.bedrooms === '3+' ? listing.bedrooms >= 3 : listing.bedrooms.toString() === filters.bedrooms);
+      
+      const matchesBathrooms = 
+        filters.bathrooms === 'Any' || 
+        (filters.bathrooms === '3+' ? listing.bathrooms >= 3 : Math.floor(listing.bathrooms).toString() === filters.bathrooms);
+        
       const matchesBuilding = filters.buildingId === 'all' || listing.buildingId === filters.buildingId;
 
-      return matchesSearch && matchesType && matchesPrice && matchesBedrooms && matchesBuilding;
+      return matchesSearch && matchesType && matchesPrice && matchesSurface && matchesBedrooms && matchesBathrooms && matchesBuilding;
     });
 
     // Apply sorting
@@ -66,7 +75,7 @@ export default function ListingsFeed() {
         result.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
         break;
       default:
-        // 'recommended' - use default order or some other logic
+        // 'recommended' - use default order
         break;
     }
 
@@ -84,13 +93,13 @@ export default function ListingsFeed() {
     <div className="min-h-screen bg-[#FDFDFD]">
       <Navbar onSearch={handleSearch} />
       
-      <main className="pt-[80px] max-w-[1440px] mx-auto px-4 md:px-8 flex gap-16">
-        <aside className="hidden lg:block w-[360px] shrink-0 sticky top-[80px] h-[calc(100vh-80px)] py-10 pr-10 border-r border-accent/50 overflow-hidden">
+      <main className="pt-[80px] max-w-[1440px] mx-auto px-4 md:px-8 flex gap-12">
+        <aside className="hidden lg:block w-[320px] shrink-0 sticky top-[80px] h-[calc(100vh-80px)] py-8 pr-10 border-r border-accent/50 overflow-hidden">
           <FilterSidebar onFilterChange={handleFilterChange} />
         </aside>
 
         <div className="flex-1 py-10 pb-32 lg:pb-16">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-8">
             <div>
               <p className="text-[11px] font-black uppercase tracking-[0.3em] text-secondary mb-3">Marketplace Discovery</p>
               <h1 className="text-4xl md:text-5xl font-headline font-black text-primary tracking-tighter">
@@ -128,7 +137,7 @@ export default function ListingsFeed() {
             </div>
           </div>
 
-          <div className="flex items-center gap-3 mb-12 overflow-x-auto pb-4 scrollbar-hide">
+          <div className="flex items-center gap-3 mb-10 overflow-x-auto pb-4 scrollbar-hide">
             {['All Hubs', 'Downtown Core', 'Beachside Front', 'Financial District', 'Uptown Village'].map((area, i) => (
               <Badge key={i} className={`cursor-pointer px-8 h-12 rounded-2xl text-[10px] font-black uppercase tracking-widest border transition-all duration-300 ${
                 i === 0 
@@ -157,7 +166,14 @@ export default function ListingsFeed() {
               </p>
               <Button 
                 onClick={() => {
-                  setFilters({ type: 'all', priceMax: 10000000, bedrooms: 'Any', buildingId: 'all' });
+                  setFilters({ 
+                    type: 'all', 
+                    priceMax: 10000000, 
+                    bedrooms: 'Any', 
+                    bathrooms: 'Any',
+                    surfaceMax: 500,
+                    buildingId: 'all' 
+                  });
                   setSearchQuery('');
                   setSortBy('recommended');
                 }}
