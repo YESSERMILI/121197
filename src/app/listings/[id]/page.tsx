@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, use } from 'react';
 import { LISTINGS, BUILDINGS } from '@/app/lib/mock-data';
 import { Navbar } from '@/components/layout/Navbar';
 import { MobileNav } from '@/components/layout/MobileNav';
@@ -22,7 +22,8 @@ import {
   CheckCircle2,
   Calendar,
   ShieldCheck,
-  Send
+  Send,
+  Loader2
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -31,8 +32,9 @@ import { Badge } from '@/components/ui/badge';
 import { toast } from '@/hooks/use-toast';
 import Link from 'next/link';
 
-export default function ListingDetails({ params }: { params: { id: string } }) {
-  const listing = LISTINGS.find(l => l.id === params.id);
+export default function ListingDetails({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = use(params);
+  const listing = LISTINGS.find(l => l.id === id);
   const [isFavorite, setIsFavorite] = useState(false);
   const [inquiryType, setInquiryType] = useState<'contact' | 'visit'>('contact');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -60,7 +62,7 @@ export default function ListingDetails({ params }: { params: { id: string } }) {
       <div className="pt-24 max-w-7xl mx-auto px-4 md:px-6">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
           <div>
-            <Link href="/" className="inline-flex items-center text-xs font-black text-muted-foreground hover:text-primary transition-colors gap-1.5 uppercase tracking-widest mb-4">
+            <Link href="/listings" className="inline-flex items-center text-xs font-black text-muted-foreground hover:text-primary transition-colors gap-1.5 uppercase tracking-widest mb-4">
               <ChevronLeft className="w-4 h-4" />
               Back to Marketplace
             </Link>
@@ -95,7 +97,6 @@ export default function ListingDetails({ params }: { params: { id: string } }) {
         </div>
       </div>
 
-      {/* Gallery Section */}
       <div className="max-w-[1440px] mx-auto px-4 md:px-6 mb-16">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 h-[400px] md:h-[600px]">
           <div className="md:col-span-3 relative rounded-[40px] overflow-hidden shadow-2xl shadow-primary/5">
@@ -123,7 +124,6 @@ export default function ListingDetails({ params }: { params: { id: string } }) {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 md:px-6 grid grid-cols-1 lg:grid-cols-3 gap-16">
-        {/* Left Column */}
         <div className="lg:col-span-2 space-y-16">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 py-10 px-10 bg-[#F8FAFC] rounded-[40px] border border-accent">
             {[
@@ -172,7 +172,6 @@ export default function ListingDetails({ params }: { params: { id: string } }) {
           </section>
         </div>
 
-        {/* Right Column: Contact Sidebar */}
         <div className="lg:col-span-1">
           <div className="sticky top-28 bg-white border border-accent p-10 rounded-[40px] shadow-[0_40px_80px_rgba(0,0,0,0.06)]">
             <div className="mb-10">
@@ -246,25 +245,5 @@ export default function ListingDetails({ params }: { params: { id: string } }) {
       </div>
       <MobileNav />
     </div>
-  );
-}
-
-function Loader2(props: any) {
-  return (
-    <svg
-      {...props}
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="animate-spin"
-    >
-      <path d="M21 12a9 9 0 1 1-6.219-8.56" />
-    </svg>
   );
 }
