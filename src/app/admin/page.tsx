@@ -258,7 +258,7 @@ export default function AdminDashboard() {
       </div>
 
       <Dialog open={isDetailsOpen} onOpenChange={setIsDetailsOpen}>
-        <DialogContent className="max-w-3xl max-h-[95vh] rounded-[2.5rem] p-0 border-none bg-white shadow-2xl overflow-hidden flex flex-col">
+        <DialogContent className="max-w-[800px] w-[95vw] rounded-[3rem] p-0 border-none bg-white shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
           {selectedListing && (
             <>
               <DialogHeader className="sr-only">
@@ -268,79 +268,102 @@ export default function AdminDashboard() {
                 </DialogDescription>
               </DialogHeader>
 
-              {/* Fixed Header within Dialog */}
-              <div className="p-8 pb-4 flex justify-between items-start bg-white/80 backdrop-blur-md z-20 shrink-0">
-                <div className="flex gap-2">
-                  <Badge className="bg-slate-50 text-primary uppercase font-bold text-[9px] tracking-widest px-4 h-7 border border-slate-100 rounded-full">
-                    {selectedListing.type}
-                  </Badge>
-                  <Badge className="bg-secondary text-white uppercase font-bold text-[9px] tracking-widest px-4 h-7 border-none shadow-sm rounded-full">
-                    Pending
-                  </Badge>
+              {/* Redesigned content without internal scrolling for standard heights */}
+              <div className="flex flex-col h-full overflow-hidden">
+                {/* Header Section with Badges */}
+                <div className="px-12 pt-12 pb-6 flex justify-between items-start">
+                  <div className="flex gap-2">
+                    <Badge className="bg-white border border-slate-100 text-primary uppercase font-bold text-[9px] tracking-widest px-5 h-8 rounded-full shadow-sm">
+                      {selectedListing.type}
+                    </Badge>
+                    <Badge className="bg-secondary text-white uppercase font-bold text-[9px] tracking-widest px-5 h-8 border-none shadow-md rounded-full">
+                      Pending
+                    </Badge>
+                  </div>
+                  {/* Subtle Image Integration */}
+                  <div className="w-32 h-20 relative rounded-2xl overflow-hidden shadow-sm border border-slate-100">
+                    <Image src={`https://picsum.photos/seed/adm${selectedListing.id}/300/200`} alt="Preview" fill className="object-cover" />
+                  </div>
                 </div>
-              </div>
 
-              {/* Scrollable Body */}
-              <div className="flex-1 overflow-y-auto px-10 pb-10 scrollbar-hide">
-                <div className="space-y-10">
+                <div className="px-12 pb-10 space-y-8 flex-1">
+                  {/* Title and Metadata */}
                   <div className="space-y-4">
-                    <h2 className="text-4xl font-headline font-bold text-primary tracking-tight leading-tight">{selectedListing.title}</h2>
-                    <div className="flex flex-wrap items-center gap-6 text-[10px] font-bold text-muted-foreground uppercase tracking-[0.1em]">
-                      <span className="flex items-center gap-1.5"><MapPin className="w-4 h-4 text-secondary" /> {selectedListing.building}, {selectedListing.unit}</span>
-                      <span className="w-1 h-1 bg-slate-200 rounded-full" />
+                    <h2 className="text-5xl font-headline font-bold text-primary tracking-tight leading-tight">{selectedListing.title}</h2>
+                    <div className="flex flex-wrap items-center gap-6 text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em]">
+                      <span className="flex items-center gap-2">
+                        <MapPin className="w-4 h-4 text-secondary" /> 
+                        {selectedListing.building}, {selectedListing.unit}
+                      </span>
+                      <span className="w-1.5 h-1.5 bg-slate-200 rounded-full" />
                       <span>Submitted by <span className="text-primary font-black">{selectedListing.owner}</span></span>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-6 p-10 bg-slate-50/50 rounded-[2.5rem] border border-slate-100">
+                  {/* Specification Grid - EXACT Match to Reference */}
+                  <div className="grid grid-cols-4 gap-6 p-10 bg-slate-50/60 rounded-[2.5rem] border border-slate-100/50">
                     <SpecItem icon={Bed} value={`${selectedListing.bedrooms} BR`} label="Bedrooms" />
                     <SpecItem icon={Bath} value={`${selectedListing.bathrooms} BA`} label="Bathrooms" />
                     <SpecItem icon={Maximize} value={`${selectedListing.area} m²`} label="Surface" />
                     <SpecItem icon={Building2} value={`Floor ${selectedListing.floor}`} label="Level" />
                   </div>
 
-                  <div className="space-y-6">
+                  {/* Property Description */}
+                  <div className="space-y-4">
                     <div className="flex items-center gap-3">
-                      <Info className="w-5 h-5 text-muted-foreground" />
+                      <div className="w-8 h-8 rounded-full border border-slate-100 flex items-center justify-center">
+                        <Info className="w-4 h-4 text-primary" />
+                      </div>
                       <h4 className="text-xl font-bold text-primary">Property Description</h4>
                     </div>
-                    <p className="text-lg text-slate-600 leading-relaxed font-medium">{selectedListing.description}</p>
+                    <p className="text-lg text-slate-600 leading-relaxed font-medium line-clamp-3">
+                      {selectedListing.description}
+                    </p>
                   </div>
 
-                  <div className="space-y-6">
+                  {/* Amenities */}
+                  <div className="space-y-4">
                     <div className="flex items-center gap-3">
-                      <CheckCircle2 className="w-5 h-5 text-muted-foreground" />
+                      <div className="w-8 h-8 rounded-full border border-slate-100 flex items-center justify-center">
+                        <CheckCircle2 className="w-4 h-4 text-primary" />
+                      </div>
                       <h4 className="text-xl font-bold text-primary">Amenities</h4>
                     </div>
                     <div className="flex flex-wrap gap-2">
                       {selectedListing.amenities.map((item, i) => (
-                        <Badge key={i} variant="outline" className="border-slate-100 text-primary font-bold text-[10px] uppercase tracking-widest px-5 h-9 rounded-2xl bg-white shadow-sm">
+                        <Badge key={i} variant="outline" className="border-slate-100 text-primary font-bold text-[9px] uppercase tracking-widest px-5 h-9 rounded-2xl bg-white shadow-sm">
                           {item}
                         </Badge>
                       ))}
                     </div>
                   </div>
+                </div>
 
-                  <div className="pt-10 border-t border-slate-100 flex flex-col md:flex-row items-center justify-between gap-8">
-                    <div className="flex flex-col items-center md:items-start">
-                      <span className="text-5xl font-headline font-bold text-primary tracking-tight">${selectedListing.price.toLocaleString()}</span>
-                      <span className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest mt-2">{selectedListing.type === 'rent' ? 'Per Month' : 'Total Price'}</span>
-                    </div>
-                    <div className="flex items-center gap-4 w-full md:w-auto">
-                      <Button 
-                        variant="outline"
-                        onClick={() => handleAction(selectedListing.id, 'reject')}
-                        className="flex-1 md:flex-none rounded-full border-slate-100 text-[#EF4444] hover:bg-red-50 hover:border-red-200 h-16 px-10 font-bold text-[11px] uppercase tracking-widest gap-2 shadow-sm"
-                      >
-                        <XCircle className="w-5 h-5" /> Reject
-                      </Button>
-                      <Button 
-                        onClick={() => handleAction(selectedListing.id, 'approve')}
-                        className="flex-1 md:flex-none rounded-full bg-[#10B981] hover:bg-[#059669] text-white font-bold h-16 px-12 text-[11px] uppercase tracking-widest gap-3 shadow-xl shadow-green-500/10"
-                      >
-                        <CheckCircle2 className="w-6 h-6" /> Approve
-                      </Button>
-                    </div>
+                {/* Footer Section - PRICE & ACTION PILLS */}
+                <div className="px-12 py-10 bg-white border-t border-slate-50 flex items-center justify-between">
+                  <div className="flex flex-col">
+                    <span className="text-5xl font-headline font-bold text-primary tracking-tight">
+                      ${selectedListing.price.toLocaleString()}
+                    </span>
+                    <span className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest mt-1">
+                      {selectedListing.type === 'rent' ? 'Per Month' : 'Total Price'}
+                    </span>
+                  </div>
+                  
+                  <div className="flex items-center gap-4">
+                    <Button 
+                      variant="outline"
+                      onClick={() => handleAction(selectedListing.id, 'reject')}
+                      className="rounded-full border-slate-100 text-[#EF4444] hover:bg-red-50 hover:border-red-200 h-14 px-8 font-bold text-[10px] uppercase tracking-widest gap-2 shadow-sm"
+                    >
+                      <XCircle className="w-4 h-4" /> Reject
+                    </Button>
+                    <Button 
+                      onClick={() => handleAction(selectedListing.id, 'approve')}
+                      className="rounded-full bg-[#10B981] hover:bg-[#059669] text-white font-bold h-14 px-10 text-[10px] uppercase tracking-widest gap-2 shadow-xl shadow-green-500/10"
+                    >
+                      <CheckCircle2 className="w-4 h-4" /> Approve
+                    </Button>
                   </div>
                 </div>
               </div>
@@ -357,11 +380,11 @@ export default function AdminDashboard() {
 function SpecItem({ icon: Icon, value, label }: { icon: any, value: string, label: string }) {
   return (
     <div className="flex flex-col items-center">
-      <div className="w-14 h-14 rounded-2xl bg-white flex items-center justify-center mb-4 text-secondary shadow-sm border border-slate-100">
-        <Icon className="w-6 h-6" />
+      <div className="w-16 h-16 rounded-2xl bg-white flex items-center justify-center mb-4 text-secondary shadow-sm border border-slate-100/50">
+        <Icon className="w-6 h-6 stroke-[1.5]" />
       </div>
       <p className="text-xl font-black text-primary tracking-tight">{value}</p>
-      <p className="text-[9px] text-muted-foreground uppercase font-black tracking-[0.15em] mt-1">{label}</p>
+      <p className="text-[9px] text-muted-foreground uppercase font-black tracking-[0.15em] mt-1.5">{label}</p>
     </div>
   );
 }
