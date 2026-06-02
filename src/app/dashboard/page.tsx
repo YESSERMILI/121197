@@ -8,7 +8,6 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { 
-  LayoutDashboard, 
   MessageSquare, 
   Home, 
   User, 
@@ -30,7 +29,6 @@ import { toast } from '@/hooks/use-toast';
 import { inquirySummaryForOwner } from '@/ai/flows/inquiry-summary-for-owner';
 
 export default function UnifiedDashboard() {
-  const [role] = useState('owner');
   const [isSummarizing, setIsSummarizing] = useState<string | null>(null);
 
   const handleSummarizeLead = async (leadId: string, message: string) => {
@@ -236,50 +234,50 @@ function StatCard({ label, val, icon: Icon, color }: any) {
 
 function ListingManagerCard({ listing }: { listing: any }) {
   return (
-    <div className="bg-white rounded-[3rem] border border-border/40 overflow-hidden shadow-xl shadow-primary/5 flex flex-col md:flex-row group hover:border-secondary/20 transition-all hover:shadow-[0_30px_60px_rgba(15,23,42,0.1)] duration-700">
-      <div className="w-full md:w-[400px] h-[300px] md:h-auto relative shrink-0 overflow-hidden bg-accent">
+    <div className="bg-white rounded-[32px] border border-border/40 overflow-hidden shadow-xl shadow-primary/5 flex flex-col md:flex-row group hover:border-secondary/20 transition-all hover:shadow-[0_20px_40px_rgba(15,23,42,0.08)] duration-700 min-h-[200px]">
+      <div className="w-full md:w-80 relative shrink-0 aspect-[4/3] md:aspect-auto overflow-hidden">
         <Image src={listing.images[0]} alt={listing.title} fill className="object-cover transition-transform duration-[2000ms] group-hover:scale-110" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
-        <Badge className="absolute top-8 left-8 bg-white/95 backdrop-blur-xl text-primary font-black uppercase tracking-[0.2em] text-[8px] h-9 px-5 rounded-xl border-none shadow-xl">
+        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
+        <Badge className="absolute top-4 left-4 bg-white/95 backdrop-blur-xl text-primary font-black uppercase tracking-[0.2em] text-[8px] h-7 px-3 rounded-lg border-none shadow-xl">
           {listing.type}
         </Badge>
       </div>
-      <div className="flex-1 p-12 flex flex-col justify-between">
-        <div className="flex justify-between items-start mb-8 gap-6">
+      <div className="flex-1 p-8 flex flex-col justify-between">
+        <div className="flex justify-between items-start gap-6">
           <div className="min-w-0">
-            <h4 className="text-3xl font-headline font-black text-primary truncate mb-3 group-hover:text-secondary transition-colors tracking-tight">{listing.title}</h4>
+            <h4 className="text-2xl font-headline font-black text-secondary truncate mb-2 group-hover:text-primary transition-colors tracking-tight">{listing.title}</h4>
             <div className="flex items-center gap-6">
-               <p className="text-2xl font-black text-primary tracking-tighter">${listing.price.toLocaleString()}</p>
+               <p className="text-xl font-black text-primary tracking-tighter">${listing.price.toLocaleString()}</p>
                <div className="h-4 w-[1px] bg-border/40" />
                <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">{listing.bedrooms} BR • {listing.surface} m²</p>
             </div>
           </div>
-          <Badge className={`uppercase text-[9px] font-black h-9 px-5 rounded-xl border-none shadow-md flex items-center gap-2 ${
-            listing.status === 'published' ? 'bg-green-100 text-green-600' : 'bg-orange-100 text-orange-600'
+          <Badge className={`uppercase text-[9px] font-black h-8 px-4 rounded-full border-none shadow-sm flex items-center gap-2 ${
+            listing.status === 'published' ? 'bg-green-50 text-green-600' : 'bg-orange-50 text-orange-600'
           }`}>
             <div className={`w-1.5 h-1.5 rounded-full ${listing.status === 'published' ? 'bg-green-600' : 'bg-orange-600'}`} />
             {listing.status}
           </Badge>
         </div>
         
-        <div className="flex items-center justify-between pt-10 border-t border-border/40">
-           <div className="flex gap-12">
+        <div className="flex items-center justify-between pt-6 border-t border-border/40">
+           <div className="flex gap-8">
               <div className="text-left">
-                 <p className="text-2xl font-black text-primary tracking-tighter">{listing.views || 0}</p>
-                 <p className="text-[9px] text-muted-foreground uppercase font-black tracking-[0.2em] mt-1">Platform Views</p>
+                 <p className="text-xl font-black text-primary tracking-tighter">{listing.views || 0}</p>
+                 <p className="text-[8px] text-muted-foreground uppercase font-black tracking-[0.2em]">Views</p>
               </div>
               <div className="text-left">
-                 <p className="text-2xl font-black text-primary tracking-tighter">14</p>
-                 <p className="text-[9px] text-muted-foreground uppercase font-black tracking-[0.2em] mt-1">Acquired Leads</p>
+                 <p className="text-xl font-black text-primary tracking-tighter">14</p>
+                 <p className="text-[8px] text-muted-foreground uppercase font-black tracking-[0.2em]">Leads</p>
               </div>
            </div>
-           <div className="flex items-center gap-4">
+           <div className="flex items-center gap-3">
               <Link href={`/listings/${listing.id}`}>
-                <Button variant="outline" className="rounded-2xl h-16 px-10 font-black text-[10px] uppercase tracking-widest border-border/60 hover:bg-accent transition-all">Preview</Button>
+                <Button variant="outline" className="rounded-xl h-11 px-5 font-black text-[9px] uppercase tracking-widest border-border/60 hover:bg-accent transition-all">Preview</Button>
               </Link>
-              <Button className="rounded-2xl h-16 px-12 font-black text-[10px] uppercase tracking-widest bg-secondary hover:opacity-95 text-white shadow-xl shadow-secondary/10 hover:scale-105 active:scale-95 transition-all">Edit Listing</Button>
-              <Button variant="ghost" size="icon" className="rounded-2xl h-16 w-16 text-muted-foreground hover:bg-accent/40 transition-all">
-                <MoreVertical className="w-6 h-6" />
+              <Button className="rounded-xl h-11 px-6 font-black text-[9px] uppercase tracking-widest bg-secondary hover:opacity-95 text-white shadow-lg shadow-secondary/10">Edit</Button>
+              <Button variant="ghost" size="icon" className="rounded-xl h-11 w-11 text-muted-foreground hover:bg-accent/40 transition-all">
+                <MoreVertical className="w-5 h-5" />
               </Button>
            </div>
         </div>

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -12,24 +11,18 @@ import {
   ShieldCheck, 
   Home, 
   Users, 
-  MessageSquare, 
   TrendingUp, 
   Clock, 
   CheckCircle2, 
   XCircle, 
-  Building2,
-  FileText,
-  PieChart,
-  Eye,
-  ChevronRight
+  Eye, 
+  ChevronRight,
+  PieChart
 } from 'lucide-react';
 import Image from 'next/image';
-import { LISTINGS } from '@/app/lib/mock-data';
 import { toast } from '@/hooks/use-toast';
 
 export default function AdminDashboard() {
-  const [activeTab, setActiveTab] = useState('approvals');
-
   return (
     <div className="min-h-screen bg-[#FDFDFD] pb-24 lg:pb-12">
       <Navbar />
@@ -55,12 +48,11 @@ export default function AdminDashboard() {
           </div>
         </header>
 
-        <Tabs defaultValue="overview" className="space-y-10">
+        <Tabs defaultValue="approvals" className="space-y-10">
           <TabsList className="bg-white border border-accent p-1 h-14 rounded-2xl w-full md:w-auto overflow-x-auto overflow-y-hidden shadow-sm">
             <TabsTrigger value="overview" className="rounded-xl h-full px-8 font-bold data-[state=active]:bg-primary data-[state=active]:text-white">Analytics</TabsTrigger>
             <TabsTrigger value="approvals" className="rounded-xl h-full px-8 font-bold data-[state=active]:bg-primary data-[state=active]:text-white">Queue</TabsTrigger>
             <TabsTrigger value="users" className="rounded-xl h-full px-8 font-bold data-[state=active]:bg-primary data-[state=active]:text-white">Users</TabsTrigger>
-            <TabsTrigger value="buildings" className="rounded-xl h-full px-8 font-bold data-[state=active]:bg-primary data-[state=active]:text-white">Inventory</TabsTrigger>
           </TabsList>
 
           <TabsContent value="overview" className="space-y-10">
@@ -114,40 +106,48 @@ export default function AdminDashboard() {
           <TabsContent value="approvals" className="space-y-8 animate-in fade-in duration-500">
              <div className="grid grid-cols-1 gap-6">
                 {[
-                  { id: 'l4', title: 'Spacious Family Apartment', price: 8500, owner: 'Sarah Connor', building: 'Palm Residence' },
-                  { id: 'l5', title: 'Minimalist Studio in Heights', price: 2100, owner: 'John Wick', building: 'Azure Heights' }
+                  { id: 'l4', title: 'Spacious Family Apartment', price: 8500, owner: 'Sarah Connor', building: 'Palm Residence', unit: '1020' },
+                  { id: 'l5', title: 'Minimalist Studio in Heights', price: 2100, owner: 'John Wick', building: 'Azure Heights', unit: '1021' }
                 ].map((listing, i) => (
-                  <Card key={i} className="rounded-[40px] border-accent overflow-hidden shadow-xl shadow-primary/5 flex flex-col md:flex-row bg-white hover:border-secondary/20 transition-all group">
-                    <div className="w-full md:w-80 h-64 relative overflow-hidden shrink-0">
-                      <Image src={`https://picsum.photos/seed/adm${i}/600/400`} alt="Pending" fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                      <Badge className="absolute top-6 left-6 bg-white/90 backdrop-blur-md text-primary font-black uppercase tracking-widest text-[9px] border-none">UNIT #{1020 + i}</Badge>
+                  <Card key={i} className="rounded-[32px] border-accent overflow-hidden shadow-xl shadow-primary/5 flex flex-col md:flex-row bg-white hover:border-secondary/20 transition-all group min-h-[220px]">
+                    <div className="w-full md:w-72 relative overflow-hidden shrink-0 aspect-[4/3] md:aspect-auto">
+                      <Image 
+                        src={`https://picsum.photos/seed/adm${i}/600/400`} 
+                        alt="Pending" 
+                        fill 
+                        className="object-cover group-hover:scale-110 transition-transform duration-700" 
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+                      <Badge className="absolute top-4 left-4 bg-white/95 backdrop-blur-md text-primary font-black uppercase tracking-widest text-[8px] border-none h-7 px-3 rounded-lg shadow-sm">UNIT #{listing.unit}</Badge>
                     </div>
-                    <div className="flex-1 p-10 flex flex-col justify-between">
-                      <div className="flex justify-between items-start mb-6">
+                    <div className="flex-1 p-8 flex flex-col justify-between">
+                      <div className="flex justify-between items-start gap-4">
                          <div>
-                           <h4 className="text-2xl font-headline font-black text-primary mb-2 group-hover:text-secondary transition-colors">{listing.title}</h4>
-                           <p className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                             <Users className="w-4 h-4" /> Submitted by {listing.owner} • {listing.building}
-                           </p>
+                           <h4 className="text-2xl font-headline font-black text-secondary mb-1 group-hover:text-primary transition-colors tracking-tight">{listing.title}</h4>
+                           <div className="flex items-center gap-2 text-muted-foreground">
+                             <Users className="w-3.5 h-3.5" />
+                             <span className="text-xs font-bold">Submitted by {listing.owner} • {listing.building}</span>
+                           </div>
                          </div>
-                         <Badge className="bg-orange-100 text-orange-600 border-none h-8 px-4 uppercase text-[10px] font-black shadow-sm">PENDING REVIEW</Badge>
+                         <Badge className="bg-orange-50 text-orange-600 border-none h-7 px-4 uppercase text-[9px] font-black tracking-widest rounded-full">PENDING REVIEW</Badge>
                       </div>
-                      <div className="flex gap-4 mb-10">
-                         <div className="px-6 py-3 bg-accent rounded-2xl text-xs font-black text-primary">${listing.price.toLocaleString()}</div>
-                         <div className="px-6 py-3 bg-accent rounded-2xl text-xs font-black text-primary">3 BR • 180 m²</div>
+                      
+                      <div className="flex gap-3 my-6">
+                         <div className="px-5 py-2.5 bg-accent/50 rounded-xl text-[11px] font-black text-primary">${listing.price.toLocaleString()}</div>
+                         <div className="px-5 py-2.5 bg-accent/50 rounded-xl text-[11px] font-black text-primary">3 BR • 180 m²</div>
                       </div>
-                      <div className="flex flex-wrap gap-4 pt-8 border-t border-accent/50">
+
+                      <div className="flex items-center gap-3 pt-6 border-t border-accent/30">
                          <Button 
                            onClick={() => toast({ title: "Listing Approved", description: "Successfully published to marketplace." })}
-                           className="rounded-2xl bg-green-500 hover:bg-green-600 text-white font-black px-10 h-14 gap-3 shadow-lg shadow-green-500/10"
+                           className="rounded-xl bg-green-500 hover:bg-green-600 text-white font-black text-[10px] uppercase tracking-widest px-6 h-11 gap-2 shadow-lg shadow-green-500/10"
                          >
-                           <CheckCircle2 className="w-5 h-5" /> Approve
+                           <CheckCircle2 className="w-4 h-4" /> Approve
                          </Button>
-                         <Button variant="outline" className="rounded-2xl border-accent text-destructive hover:bg-destructive/5 font-black px-8 h-14 gap-2">
-                           <XCircle className="w-5 h-5" /> Reject
+                         <Button variant="outline" className="rounded-xl border-accent text-destructive hover:bg-destructive/5 font-black text-[10px] uppercase tracking-widest px-5 h-11 gap-2">
+                           <XCircle className="w-4 h-4" /> Reject
                          </Button>
-                         <Button variant="ghost" className="rounded-2xl font-black px-8 h-14 hover:bg-accent">Preview</Button>
+                         <Button variant="ghost" className="rounded-xl font-black text-[10px] uppercase tracking-widest px-5 h-11 hover:bg-accent ml-auto">Preview</Button>
                       </div>
                     </div>
                   </Card>
@@ -199,11 +199,11 @@ export default function AdminDashboard() {
 
 function AdminStatCard({ label, val, icon: Icon, color }: any) {
   return (
-    <Card className="rounded-[40px] border-accent shadow-xl shadow-primary/5 p-10 bg-white group hover:border-secondary/20 transition-all hover:-translate-y-1">
-      <div className={`w-14 h-14 rounded-2xl bg-accent flex items-center justify-center mb-8 transition-transform group-hover:scale-110 shadow-sm ${color}`}>
-        <Icon className="w-7 h-7" />
+    <Card className="rounded-[32px] border-accent shadow-xl shadow-primary/5 p-8 bg-white group hover:border-secondary/20 transition-all hover:-translate-y-1">
+      <div className={`w-12 h-12 rounded-2xl bg-accent flex items-center justify-center mb-6 transition-transform group-hover:scale-110 shadow-sm ${color}`}>
+        <Icon className="w-6 h-6" />
       </div>
-      <h3 className="text-4xl font-headline font-black text-primary mb-2 tracking-tighter">{val}</h3>
+      <h3 className="text-3xl font-headline font-black text-primary mb-1 tracking-tighter">{val}</h3>
       <p className="text-[10px] text-muted-foreground uppercase font-black tracking-[0.2em]">{label}</p>
     </Card>
   );
