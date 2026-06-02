@@ -29,7 +29,8 @@ import {
   Maximize,
   Building2,
   MapPin,
-  Info
+  Info,
+  Circle
 } from 'lucide-react';
 import Image from 'next/image';
 import { toast } from '@/hooks/use-toast';
@@ -80,21 +81,6 @@ const INITIAL_PENDING: PendingListing[] = [
     type: 'rent',
     description: 'Minimalist studio perfect for urban professionals. Features high ceilings and smart home integration.',
     amenities: ['Gym Access', 'High-speed Internet', 'Concierge']
-  },
-  { 
-    id: 'l103', 
-    title: 'Skyline Penthouse', 
-    price: 15000000, 
-    owner: 'Tony Stark', 
-    building: 'The Quartz', 
-    unit: 'P-01', 
-    area: 320,
-    bedrooms: 4,
-    bathrooms: 4.5,
-    floor: 50,
-    type: 'sale',
-    description: 'The ultimate luxury residence. Sprawling penthouse with private terrace and floor-to-ceiling windows overlooking the entire city.',
-    amenities: ['Private Elevator', 'Wine Cellar', 'Rooftop Garden', 'Spa']
   }
 ];
 
@@ -258,9 +244,9 @@ export default function AdminDashboard() {
                 <DialogTitle>{selectedListing.title}</DialogTitle>
               </DialogHeader>
 
-              {/* Header: Title & Meta */}
-              <div className="px-14 pt-14 pb-8 flex justify-between items-start bg-[#FDFDFD]">
-                <div className="space-y-4 max-w-2xl">
+              {/* Header: Badges, Title & Meta */}
+              <div className="px-14 pt-14 pb-8 flex justify-between items-start bg-white">
+                <div className="space-y-6 max-w-2xl">
                   <div className="flex gap-3">
                     <Badge className="bg-white border border-slate-100 text-[#0F172A] uppercase font-bold text-[10px] tracking-[0.2em] px-6 h-9 rounded-full shadow-sm">
                       {selectedListing.type}
@@ -269,89 +255,91 @@ export default function AdminDashboard() {
                       Pending
                     </Badge>
                   </div>
-                  <h2 className="text-5xl font-headline font-bold text-[#0F172A] tracking-tighter leading-tight">{selectedListing.title}</h2>
-                  <div className="flex items-center gap-4 text-[11px] font-bold text-slate-400 uppercase tracking-[0.3em]">
+                  <h2 className="text-6xl font-headline font-bold text-[#0F172A] tracking-tighter leading-tight">{selectedListing.title}</h2>
+                  <div className="flex flex-wrap items-center gap-6 text-[11px] font-bold text-slate-400 uppercase tracking-[0.2em]">
                     <span className="flex items-center gap-2">
                       <MapPin className="w-4 h-4 text-secondary" /> 
                       {selectedListing.building}, Unit #{selectedListing.unit}
                     </span>
-                    <span className="w-2 h-2 bg-slate-100 rounded-full" />
-                    <span>Submitted by <span className="text-[#0F172A] font-black">{selectedListing.owner}</span></span>
+                    <span className="flex items-center gap-2">
+                      <Circle className="w-2 h-2 fill-slate-100 text-slate-100" />
+                      Submitted by <span className="text-[#0F172A] font-black">{selectedListing.owner}</span>
+                    </span>
                   </div>
                 </div>
-                <div className="w-44 h-32 relative rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white shrink-0 -mt-2">
+                <div className="w-56 h-40 relative rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white shrink-0 -mt-2">
                   <Image src={`https://picsum.photos/seed/adm${selectedListing.id}/500/400`} alt="Preview" fill className="object-cover" />
                 </div>
               </div>
 
-              {/* Main Content: Specs & Info */}
-              <div className="px-14 pb-10 space-y-10 flex-1 overflow-hidden flex flex-col">
-                {/* Custom Spec Grid: Light Gray with White Icon Insets */}
-                <div className="grid grid-cols-4 gap-6 p-10 bg-slate-50/80 rounded-[3rem] border border-slate-100/50">
+              {/* Spec Grid: Signature Light Gray Section */}
+              <div className="px-14 pb-8">
+                <div className="grid grid-cols-4 gap-6 p-10 bg-slate-50 rounded-[3rem] border border-slate-50">
                   <SpecItem icon={Bed} value={`${selectedListing.bedrooms} BR`} label="Bedrooms" />
                   <SpecItem icon={Bath} value={`${selectedListing.bathrooms} BA`} label="Bathrooms" />
                   <SpecItem icon={Maximize} value={`${selectedListing.area} m²`} label="Surface" />
                   <SpecItem icon={Building2} value={`Floor ${selectedListing.floor}`} label="Level" />
                 </div>
+              </div>
 
-                <div className="grid grid-cols-2 gap-12 flex-1">
-                  <div className="space-y-4">
-                    <div className="flex items-center gap-4">
-                      <div className="w-10 h-10 rounded-2xl bg-slate-50 flex items-center justify-center">
-                        <Info className="w-5 h-5 text-[#0F172A]" />
-                      </div>
-                      <h4 className="text-xl font-bold text-[#0F172A] tracking-tight">Property Summary</h4>
+              {/* Description & Amenities: Split Layout */}
+              <div className="px-14 pb-12 grid grid-cols-2 gap-16 flex-1 overflow-hidden">
+                <div className="space-y-4">
+                  <div className="flex items-center gap-4">
+                    <div className="w-10 h-10 rounded-2xl bg-slate-50 flex items-center justify-center">
+                      <Info className="w-5 h-5 text-[#0F172A]" />
                     </div>
-                    <p className="text-lg text-slate-500 leading-relaxed font-medium line-clamp-4">
-                      {selectedListing.description}
-                    </p>
+                    <h4 className="text-xl font-bold text-[#0F172A] tracking-tight">Property Summary</h4>
                   </div>
+                  <p className="text-lg text-slate-500 leading-relaxed font-medium line-clamp-4">
+                    {selectedListing.description}
+                  </p>
+                </div>
 
-                  <div className="space-y-4">
-                    <div className="flex items-center gap-4">
-                      <div className="w-10 h-10 rounded-2xl bg-slate-50 flex items-center justify-center">
-                        <CheckCircle2 className="w-5 h-5 text-[#0F172A]" />
-                      </div>
-                      <h4 className="text-xl font-bold text-[#0F172A] tracking-tight">Verified Amenities</h4>
+                <div className="space-y-4">
+                  <div className="flex items-center gap-4">
+                    <div className="w-10 h-10 rounded-2xl bg-slate-50 flex items-center justify-center">
+                      <CheckCircle2 className="w-5 h-5 text-[#0F172A]" />
                     </div>
-                    <div className="flex flex-wrap gap-2.5">
-                      {selectedListing.amenities.map((item, i) => (
-                        <Badge key={i} variant="outline" className="border-slate-100 text-[#0F172A] font-bold text-[9px] uppercase tracking-[0.2em] px-5 h-10 rounded-2xl bg-white shadow-sm">
-                          {item}
-                        </Badge>
-                      ))}
-                    </div>
+                    <h4 className="text-xl font-bold text-[#0F172A] tracking-tight">Verified Amenities</h4>
+                  </div>
+                  <div className="flex flex-wrap gap-2.5">
+                    {selectedListing.amenities.map((item, i) => (
+                      <Badge key={i} variant="outline" className="border-slate-100 text-[#0F172A] font-bold text-[9px] uppercase tracking-[0.2em] px-5 h-10 rounded-2xl bg-white shadow-sm">
+                        {item}
+                      </Badge>
+                    ))}
                   </div>
                 </div>
               </div>
 
-              {/* Footer: Price & Pill Buttons */}
-              <div className="px-14 py-10 bg-white border-t border-slate-50 flex items-center justify-between">
+              {/* Footer: Price & Signature Buttons */}
+              <div className="px-14 py-12 bg-white border-t border-slate-50 flex items-center justify-between">
                 <div className="flex flex-col">
-                  <span className="text-[10px] text-slate-400 font-bold uppercase tracking-[0.4em] mb-1">Valuation Breakdown</span>
+                  <span className="text-[10px] text-slate-400 font-bold uppercase tracking-[0.4em] mb-2">Valuation Breakdown</span>
                   <div className="flex items-baseline gap-2">
-                    <span className="text-6xl font-headline font-bold text-[#0F172A] tracking-tighter">
+                    <span className="text-7xl font-headline font-bold text-[#0F172A] tracking-tighter">
                       ${selectedListing.price.toLocaleString()}
                     </span>
-                    <span className="text-lg text-slate-400 font-bold uppercase tracking-widest">
+                    <span className="text-xl text-slate-400 font-bold uppercase tracking-widest">
                       {selectedListing.type === 'rent' ? '/mo' : 'total'}
                     </span>
                   </div>
                 </div>
                 
-                <div className="flex items-center gap-5">
+                <div className="flex items-center gap-6">
                   <Button 
                     variant="outline"
                     onClick={() => handleAction(selectedListing.id, 'reject')}
-                    className="rounded-full border-2 border-slate-100 text-[#EF4444] hover:bg-red-50 hover:border-red-200 h-20 px-10 font-bold text-xs uppercase tracking-[0.3em] gap-3 shadow-sm transition-all"
+                    className="rounded-full border-2 border-slate-100 text-[#EF4444] hover:bg-red-50 hover:border-red-200 h-24 px-12 font-bold text-[13px] uppercase tracking-[0.3em] gap-3 shadow-sm transition-all"
                   >
-                    <XCircle className="w-5 h-5" /> Reject
+                    <XCircle className="w-6 h-6" /> Reject
                   </Button>
                   <Button 
                     onClick={() => handleAction(selectedListing.id, 'approve')}
-                    className="rounded-full bg-[#10B981] hover:bg-[#059669] text-white font-bold h-20 px-14 text-xs uppercase tracking-[0.3em] gap-3 shadow-[0_20px_40px_rgba(16,185,129,0.2)] hover:-translate-y-1 transition-all"
+                    className="rounded-full bg-[#10B981] hover:bg-[#059669] text-white font-bold h-24 px-16 text-[13px] uppercase tracking-[0.3em] gap-3 shadow-[0_30px_60px_rgba(16,185,129,0.25)] hover:-translate-y-1 transition-all"
                   >
-                    <CheckCircle2 className="w-5 h-5" /> Approve Listing
+                    <CheckCircle2 className="w-6 h-6" /> Approve Listing
                   </Button>
                 </div>
               </div>
@@ -369,10 +357,10 @@ function SpecItem({ icon: Icon, value, label }: { icon: any, value: string, labe
   return (
     <div className="flex flex-col items-center">
       <div className="w-16 h-16 rounded-[1.25rem] bg-white flex items-center justify-center mb-4 text-[#0F172A] shadow-sm border border-slate-50">
-        <Icon className="w-7 h-7 stroke-[1.5]" />
+        <Icon className="w-8 h-8 stroke-[1.5]" />
       </div>
-      <p className="text-2xl font-black text-[#0F172A] tracking-tighter">{value}</p>
-      <p className="text-[10px] text-slate-400 uppercase font-black tracking-[0.3em] mt-2">{label}</p>
+      <p className="text-3xl font-black text-[#0F172A] tracking-tighter">{value}</p>
+      <p className="text-[10px] text-slate-400 uppercase font-bold tracking-[0.3em] mt-2">{label}</p>
     </div>
   );
 }

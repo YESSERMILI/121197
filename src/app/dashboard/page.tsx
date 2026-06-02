@@ -15,34 +15,14 @@ import {
   Eye, 
   Sparkles,
   ChevronRight,
-  Clock,
-  UserCheck,
-  LayoutGrid
+  UserCheck
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { LISTINGS } from '@/app/lib/mock-data';
-import { toast } from '@/hooks/use-toast';
-import { inquirySummaryForOwner } from '@/ai/flows/inquiry-summary-for-owner';
+import { cn } from '@/lib/utils';
 
 export default function OwnerDashboard() {
-  const [isSummarizing, setIsSummarizing] = useState<string | null>(null);
-
-  const handleSummarizeLead = async (leadId: string, message: string) => {
-    setIsSummarizing(leadId);
-    try {
-      const result = await inquirySummaryForOwner({ message });
-      toast({
-        title: "AI Inquiry Summary",
-        description: result.summary,
-      });
-    } catch (error) {
-      toast({ variant: "destructive", title: "AI Analysis Failed" });
-    } finally {
-      setIsSummarizing(null);
-    }
-  };
-
   return (
     <div className="min-h-screen bg-[#FDFDFD] pb-32">
       <Navbar />
