@@ -81,13 +81,13 @@ export default function LoginGateway() {
         <div className="w-full bg-white border border-slate-50 p-12 rounded-[4rem] shadow-[0_60px_100px_rgba(0,0,0,0.03)] transition-all animate-in zoom-in-95 duration-1000">
           
           {step === 'role' && (
-            <div className="space-y-8">
-              <div className="text-center space-y-2">
+            <div className="space-y-6">
+              <div className="text-center space-y-2 mb-4">
                 <h2 className="text-3xl font-bold text-[#0F172A] tracking-tight">Access Level</h2>
                 <p className="text-sm text-slate-400 font-medium">Choose your platform entry mode</p>
               </div>
               
-              <div className="space-y-4">
+              <div className="space-y-3">
                 <RoleCard 
                   icon={UserCircle} 
                   title="Visitor / Buyer" 
@@ -111,7 +111,7 @@ export default function LoginGateway() {
           )}
 
           {step === 'phone' && (
-            <form onSubmit={handleSendOtp} className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <form onSubmit={handleSendOtp} className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
               <button 
                 type="button" 
                 onClick={() => setStep('role')} 
@@ -128,14 +128,14 @@ export default function LoginGateway() {
               <div className="space-y-4">
                 <Label className="text-[10px] font-bold uppercase tracking-[0.4em] text-[#0F172A] ml-4">Phone Number</Label>
                 <div className="flex items-center gap-3">
-                  <div className="h-20 px-8 flex items-center bg-slate-50 rounded-[1.75rem] border border-transparent shrink-0">
+                  <div className="h-20 px-8 flex items-center bg-slate-50 rounded-[1.75rem] border-none shrink-0">
                     <span className="font-bold text-[#0F172A] text-xl">+216</span>
                   </div>
-                  <div className="flex-1 h-20 bg-slate-50 rounded-[1.75rem] border border-transparent focus-within:border-slate-200 focus-within:bg-white focus-within:shadow-sm transition-all flex items-center px-8">
+                  <div className="flex-1 h-20 bg-slate-50 rounded-[1.75rem] border-none focus-within:bg-white focus-within:shadow-sm transition-all flex items-center px-8 overflow-hidden">
                     <Input 
                       type="tel" 
                       placeholder="00 000 000" 
-                      className="h-full w-full bg-transparent border-none font-bold text-xl focus-visible:ring-0 p-0 text-[#0F172A] placeholder:text-slate-300"
+                      className="h-full w-full border-none font-bold text-xl p-0 text-[#0F172A] placeholder:text-slate-300 bg-transparent"
                       value={phone}
                       onChange={e => setPhone(e.target.value)}
                       required
@@ -151,7 +151,7 @@ export default function LoginGateway() {
           )}
 
           {step === 'otp' && (
-            <form onSubmit={handleVerify} className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <form onSubmit={handleVerify} className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
               <button 
                 type="button" 
                 onClick={() => setStep('phone')} 
@@ -167,16 +167,18 @@ export default function LoginGateway() {
               
               <div className="space-y-4 text-center">
                 <Label className="text-[10px] font-bold uppercase tracking-[0.4em] text-[#0F172A]">Verification PIN</Label>
-                <Input 
-                  type="text" 
-                  maxLength={6}
-                  placeholder="000 000" 
-                  className="h-24 rounded-[2rem] text-center text-5xl font-bold tracking-[0.5em] bg-slate-50 border-none focus-visible:ring-2 focus-visible:ring-[#0F172A]/5 transition-all text-[#0F172A]"
-                  value={otp}
-                  onChange={e => setOtp(e.target.value)}
-                  autoFocus
-                  required
-                />
+                <div className="h-24 rounded-[2rem] flex items-center bg-slate-50 border-none px-8 overflow-hidden">
+                  <Input 
+                    type="text" 
+                    maxLength={6}
+                    placeholder="000 000" 
+                    className="h-full w-full text-center text-4xl font-bold tracking-[0.5em] bg-transparent border-none text-[#0F172A] p-0"
+                    value={otp}
+                    onChange={e => setOtp(e.target.value)}
+                    autoFocus
+                    required
+                  />
+                </div>
               </div>
               
               <Button disabled={isLoading} className="w-full h-20 rounded-[2rem] bg-secondary text-white font-bold text-xl shadow-[0_20px_40px_rgba(59,130,246,0.15)] hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all">
