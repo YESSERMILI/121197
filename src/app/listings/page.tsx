@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useMemo, useCallback } from 'react';
@@ -85,13 +84,13 @@ export default function ListingsFeed() {
     <div className="min-h-screen bg-[#FDFDFD]">
       <Navbar onSearch={handleSearch} />
       
-      <main className="pt-[80px] max-w-[1440px] mx-auto px-4 md:px-8 flex gap-10">
-        <aside className="hidden lg:block w-[320px] shrink-0 sticky top-[80px] h-[calc(100vh-80px)] py-6 border-r border-accent/50 pr-8 overflow-hidden">
+      <main className="pt-[80px] max-w-[1440px] mx-auto px-4 md:px-8 flex gap-16">
+        <aside className="hidden lg:block w-[360px] shrink-0 sticky top-[80px] h-[calc(100vh-80px)] py-10 pr-10 border-r border-accent/50 overflow-hidden">
           <FilterSidebar onFilterChange={handleFilterChange} />
         </aside>
 
         <div className="flex-1 py-10 pb-32 lg:pb-16">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-8">
             <div>
               <p className="text-[11px] font-black uppercase tracking-[0.3em] text-secondary mb-3">Marketplace Discovery</p>
               <h1 className="text-4xl md:text-5xl font-headline font-black text-primary tracking-tighter">
@@ -108,17 +107,17 @@ export default function ListingsFeed() {
               
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <div className="flex items-center gap-3 px-5 h-12 bg-accent/40 rounded-xl text-[10px] font-black text-primary/70 cursor-pointer hover:bg-accent hover:text-primary transition-all uppercase tracking-widest border border-transparent hover:border-accent">
+                  <div className="flex items-center gap-3 px-6 h-14 bg-accent/40 rounded-2xl text-[10px] font-black text-primary/70 cursor-pointer hover:bg-accent hover:text-primary transition-all uppercase tracking-[0.2em] border border-transparent hover:border-accent">
                     <ArrowUpDown className="w-4 h-4 text-secondary" />
                     SORT: {sortLabels[sortBy]}
                   </div>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="rounded-2xl border-accent shadow-xl p-2 min-w-[200px]">
+                <DropdownMenuContent align="end" className="rounded-2xl border-accent shadow-xl p-2 min-w-[220px]">
                   {(['recommended', 'price-asc', 'price-desc', 'newest'] as SortOption[]).map((option) => (
                     <DropdownMenuItem 
                       key={option}
                       onClick={() => setSortBy(option)}
-                      className="rounded-xl h-11 px-4 text-[10px] font-black uppercase tracking-widest cursor-pointer hover:bg-accent transition-colors flex justify-between items-center"
+                      className="rounded-xl h-12 px-5 text-[10px] font-black uppercase tracking-widest cursor-pointer hover:bg-accent transition-colors flex justify-between items-center"
                     >
                       {sortLabels[option]}
                       {sortBy === option && <Check className="w-3 h-3 text-secondary" />}
@@ -129,11 +128,11 @@ export default function ListingsFeed() {
             </div>
           </div>
 
-          <div className="flex items-center gap-3 mb-10 overflow-x-auto pb-4 scrollbar-hide">
+          <div className="flex items-center gap-3 mb-12 overflow-x-auto pb-4 scrollbar-hide">
             {['All Hubs', 'Downtown Core', 'Beachside Front', 'Financial District', 'Uptown Village'].map((area, i) => (
-              <Badge key={i} className={`cursor-pointer px-6 h-10 rounded-xl text-[10px] font-black uppercase tracking-widest border transition-all duration-300 ${
+              <Badge key={i} className={`cursor-pointer px-8 h-12 rounded-2xl text-[10px] font-black uppercase tracking-widest border transition-all duration-300 ${
                 i === 0 
-                  ? 'bg-primary text-white border-primary shadow-xl shadow-primary/10' 
+                  ? 'bg-primary text-white border-primary shadow-2xl shadow-primary/10' 
                   : 'bg-white text-primary/40 border-accent hover:border-secondary hover:text-secondary hover:bg-secondary/5'
               }`}>
                 {area}
@@ -141,7 +140,7 @@ export default function ListingsFeed() {
             ))}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-10">
             {filteredAndSortedListings.map((listing) => (
               <ListingCard key={listing.id} listing={listing} />
             ))}
