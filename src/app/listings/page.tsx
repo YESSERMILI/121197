@@ -94,7 +94,7 @@ export default function ListingsFeed() {
       <Navbar onSearch={handleSearch} />
       
       <main className="pt-[80px] max-w-[1440px] mx-auto px-4 md:px-8 flex gap-12">
-        <aside className="hidden lg:block w-[320px] shrink-0 sticky top-[80px] h-[calc(100vh-80px)] py-8 pr-10 border-r border-accent/50 overflow-hidden">
+        <aside className="hidden lg:block w-[320px] shrink-0 sticky top-[80px] h-[calc(100vh-80px)] py-10 pr-10 border-r border-accent/50 overflow-hidden">
           <FilterSidebar onFilterChange={handleFilterChange} />
         </aside>
 

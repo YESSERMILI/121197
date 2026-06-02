@@ -55,30 +55,30 @@ export function FilterSidebar({ onFilterChange }: FilterSidebarProps) {
   ];
 
   return (
-    <div className="flex flex-col h-full space-y-8 pr-2">
-      <div className="flex items-center justify-between mb-4">
-        <h2 className="text-4xl font-headline font-black text-primary tracking-tight">Filters</h2>
+    <div className="flex flex-col h-full space-y-6 pr-2">
+      <div className="flex items-center justify-between">
+        <h2 className="text-3xl font-headline font-black text-primary tracking-tight">Filters</h2>
         <button 
           onClick={resetFilters}
-          className="flex items-center gap-2 text-[11px] font-black uppercase tracking-widest text-muted-foreground hover:text-secondary transition-colors"
+          className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-muted-foreground hover:text-secondary transition-colors"
         >
-          <RotateCcw className="w-4 h-4" />
+          <RotateCcw className="w-3.5 h-3.5" />
           RESET
         </button>
       </div>
 
       {/* Transaction Type */}
-      <div className="space-y-4">
-        <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">Transaction</h3>
-        <div className="flex p-1.5 bg-[#F8F9FB] rounded-2xl border border-transparent h-16">
+      <div className="space-y-3">
+        <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">Transaction</h3>
+        <div className="flex p-1 bg-accent/40 rounded-xl h-14">
           {['all', 'rent', 'sale'].map((t) => (
             <button
               key={t}
               onClick={() => setActiveType(t)}
-              className={`flex-1 rounded-xl text-[11px] font-black uppercase tracking-widest transition-all duration-300 ${
+              className={`flex-1 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all duration-300 ${
                 activeType === t 
-                  ? 'bg-white text-primary shadow-[0_4px_12px_rgba(0,0,0,0.05)]' 
-                  : 'text-muted-foreground/30 hover:text-muted-foreground'
+                  ? 'bg-white text-primary shadow-sm' 
+                  : 'text-muted-foreground/40 hover:text-muted-foreground'
               }`}
             >
               {t}
@@ -88,10 +88,10 @@ export function FilterSidebar({ onFilterChange }: FilterSidebarProps) {
       </div>
 
       {/* Price Slider */}
-      <div className="space-y-4">
+      <div className="space-y-3">
         <div className="flex justify-between items-center">
-          <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">Max Budget</h3>
-          <span className="text-xl font-black text-secondary tracking-tight">${priceMax.toLocaleString()}</span>
+          <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">Max Budget</h3>
+          <span className="text-lg font-black text-secondary tracking-tight">${priceMax.toLocaleString()}</span>
         </div>
         <Slider 
           value={[priceMax]} 
@@ -103,10 +103,10 @@ export function FilterSidebar({ onFilterChange }: FilterSidebarProps) {
       </div>
 
       {/* Surface Slider */}
-      <div className="space-y-4">
+      <div className="space-y-3">
         <div className="flex justify-between items-center">
-          <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">Max Surface</h3>
-          <span className="text-xl font-black text-secondary tracking-tight">{surfaceMax} m²</span>
+          <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">Max Surface</h3>
+          <span className="text-lg font-black text-secondary tracking-tight">{surfaceMax} m²</span>
         </div>
         <Slider 
           value={[surfaceMax]} 
@@ -117,21 +117,21 @@ export function FilterSidebar({ onFilterChange }: FilterSidebarProps) {
         />
       </div>
 
-      {/* Room Selection Grid */}
-      <div className="grid grid-cols-2 gap-6">
-        <div className="space-y-4">
-          <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-muted-foreground/60 flex items-center gap-2">
-            <Bed className="w-4 h-4" /> Bedrooms
+      {/* Room Selection Grid - 2 Columns to save space */}
+      <div className="grid grid-cols-2 gap-4">
+        <div className="space-y-3">
+          <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60 flex items-center gap-2">
+            <Bed className="w-3.5 h-3.5" /> Beds
           </h3>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-1.5">
             {['Any', '1', '2', '3+'].map((num) => (
               <button 
                 key={num} 
                 onClick={() => setBedrooms(num)}
-                className={`rounded-xl h-12 text-[11px] font-black transition-all border ${
+                className={`rounded-lg h-10 text-[10px] font-black transition-all border ${
                   bedrooms === num 
-                    ? 'bg-primary text-white border-primary shadow-lg shadow-primary/10' 
-                    : 'bg-white text-muted-foreground border-[#F1F3F7] hover:border-secondary/30'
+                    ? 'bg-primary text-white border-primary shadow-sm' 
+                    : 'bg-white text-muted-foreground border-accent hover:border-secondary/30'
                 }`}
               >
                 {num}
@@ -139,19 +139,19 @@ export function FilterSidebar({ onFilterChange }: FilterSidebarProps) {
             ))}
           </div>
         </div>
-        <div className="space-y-4">
-          <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-muted-foreground/60 flex items-center gap-2">
-            <Bath className="w-4 h-4" /> Bathrooms
+        <div className="space-y-3">
+          <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60 flex items-center gap-2">
+            <Bath className="w-3.5 h-3.5" /> Baths
           </h3>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-1.5">
             {['Any', '1', '2', '3+'].map((num) => (
               <button 
                 key={num} 
                 onClick={() => setBathrooms(num)}
-                className={`rounded-xl h-12 text-[11px] font-black transition-all border ${
+                className={`rounded-lg h-10 text-[10px] font-black transition-all border ${
                   bathrooms === num 
-                    ? 'bg-primary text-white border-primary shadow-lg shadow-primary/10' 
-                    : 'bg-white text-muted-foreground border-[#F1F3F7] hover:border-secondary/30'
+                    ? 'bg-primary text-white border-primary shadow-sm' 
+                    : 'bg-white text-muted-foreground border-accent hover:border-secondary/30'
                 }`}
               >
                 {num}
@@ -162,25 +162,25 @@ export function FilterSidebar({ onFilterChange }: FilterSidebarProps) {
       </div>
 
       {/* Building Hubs */}
-      <div className="space-y-4 pt-4">
-        <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">Building Hubs</h3>
-        <div className="space-y-3">
+      <div className="space-y-3">
+        <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">Building Hubs</h3>
+        <div className="space-y-2">
           {HUBS.map((loc) => (
             <button 
               key={loc.id} 
               onClick={() => setSelectedBuildingId(selectedBuildingId === loc.id ? 'all' : loc.id)}
-              className={`w-full flex items-center p-5 rounded-2xl border transition-all text-left ${
+              className={`w-full flex items-center p-3.5 rounded-xl border transition-all text-left ${
                 selectedBuildingId === loc.id 
-                  ? 'bg-white border-secondary shadow-[0_10px_30px_rgba(37,99,235,0.06)]' 
-                  : 'bg-white border-[#F1F3F7] hover:border-secondary/20 hover:shadow-sm'
+                  ? 'bg-white border-secondary shadow-sm' 
+                  : 'bg-white border-accent hover:border-secondary/20 hover:shadow-xs'
               }`}
             >
-              <div className={`w-10 h-10 rounded-xl flex items-center justify-center mr-5 ${
-                selectedBuildingId === loc.id ? 'bg-secondary/10 text-secondary' : 'bg-[#F8F9FB] text-muted-foreground/30'
+              <div className={`w-8 h-8 rounded-lg flex items-center justify-center mr-3.5 ${
+                selectedBuildingId === loc.id ? 'bg-secondary/10 text-secondary' : 'bg-accent/40 text-muted-foreground/30'
               }`}>
-                <loc.icon className="w-5 h-5" />
+                <loc.icon className="w-4 h-4" />
               </div>
-              <p className={`text-sm font-black tracking-tight ${
+              <p className={`text-xs font-black tracking-tight ${
                 selectedBuildingId === loc.id ? 'text-primary' : 'text-primary/70'
               }`}>{loc.name}</p>
             </button>
