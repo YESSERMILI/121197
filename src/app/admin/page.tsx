@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -269,7 +270,7 @@ export default function AdminDashboard() {
               </DialogHeader>
 
               <div className="flex flex-col h-full overflow-hidden">
-                {/* Header Section with Badges and Visual Preview */}
+                {/* Header Section */}
                 <div className="px-12 pt-12 pb-6 flex justify-between items-start">
                   <div className="flex gap-2">
                     <Badge className="bg-white border border-slate-100 text-primary uppercase font-bold text-[9px] tracking-widest px-5 h-8 rounded-full shadow-sm">
@@ -284,9 +285,8 @@ export default function AdminDashboard() {
                   </div>
                 </div>
 
-                {/* Main Content Area - Reduced vertical space to prevent cutting */}
+                {/* Main Content Area */}
                 <div className="px-12 pb-8 space-y-6 flex-1">
-                  {/* Title and Metadata */}
                   <div className="space-y-3">
                     <h2 className="text-4xl md:text-5xl font-headline font-bold text-primary tracking-tight leading-tight">{selectedListing.title}</h2>
                     <div className="flex flex-wrap items-center gap-6 text-[11px] font-bold text-muted-foreground uppercase tracking-[0.1em]">
@@ -299,7 +299,7 @@ export default function AdminDashboard() {
                     </div>
                   </div>
 
-                  {/* Specification Grid - EXACT Match to Reference Image */}
+                  {/* Specification Grid */}
                   <div className="grid grid-cols-4 gap-4 p-8 bg-slate-50/60 rounded-[2.5rem] border border-slate-100/50">
                     <SpecItem icon={Bed} value={`${selectedListing.bedrooms} BR`} label="Bedrooms" />
                     <SpecItem icon={Bath} value={`${selectedListing.bathrooms} BA`} label="Bathrooms" />
@@ -307,7 +307,7 @@ export default function AdminDashboard() {
                     <SpecItem icon={Building2} value={`Floor ${selectedListing.floor}`} label="Level" />
                   </div>
 
-                  {/* Property Description */}
+                  {/* Description */}
                   <div className="space-y-3">
                     <div className="flex items-center gap-3">
                       <div className="w-7 h-7 rounded-full border border-slate-100 flex items-center justify-center">
@@ -338,7 +338,7 @@ export default function AdminDashboard() {
                   </div>
                 </div>
 
-                {/* Footer Section - Large Price & Pill Buttons */}
+                {/* Footer Section */}
                 <div className="px-12 py-8 bg-white border-t border-slate-50 flex items-center justify-between">
                   <div className="flex flex-col">
                     <span className="text-4xl md:text-5xl font-headline font-bold text-primary tracking-tight">

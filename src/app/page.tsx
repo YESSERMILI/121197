@@ -65,7 +65,7 @@ export default function LoginGateway() {
     <div className="min-h-screen flex flex-col items-center justify-center bg-[#FDFDFD] p-6">
       <div className="w-full max-w-[520px] flex flex-col items-center space-y-12">
         
-        {/* Logo Section - Matching Reference */}
+        {/* Logo Section */}
         <div className="flex flex-col items-center text-center space-y-6 animate-in fade-in slide-in-from-top-4 duration-700">
           <div className="w-20 h-20 bg-[#0F172A] text-white rounded-[1.5rem] flex items-center justify-center shadow-[0_20px_40px_rgba(15,23,42,0.12)]">
             <Command className="w-10 h-10" />
@@ -76,7 +76,7 @@ export default function LoginGateway() {
           </div>
         </div>
 
-        {/* Main Portal Card - Matching Reference 3.5rem Radius */}
+        {/* Main Portal Card */}
         <div className="w-full bg-white border border-slate-100 p-12 sm:p-16 rounded-[4rem] shadow-[0_60px_100px_rgba(0,0,0,0.02)] transition-all animate-in zoom-in-95 duration-700">
           
           {step === 'role' && (
@@ -181,7 +181,7 @@ export default function LoginGateway() {
           )}
         </div>
         
-        {/* Footer Branding - Matching Reference */}
+        {/* Footer Branding */}
         <div className="text-center pb-10 opacity-30">
           <p className="text-[10px] font-bold uppercase tracking-[0.5em] text-slate-500">Secure Enterprise Portal • v2.0</p>
         </div>
