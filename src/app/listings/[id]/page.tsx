@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, use } from 'react';
@@ -184,23 +185,38 @@ export default function ListingDetails({ params }: { params: Promise<{ id: strin
                 >Schedule Visit</button>
               </div>
 
-              <form onSubmit={handleInquiry} className="space-y-5">
+              <form onSubmit={handleInquiry} className="space-y-6">
                 <div className="space-y-2">
                   <label className="text-[10px] font-bold text-primary uppercase tracking-widest ml-1">Full Name</label>
-                  <Input placeholder="Your Name" required className="bg-slate-50 border-none h-14 rounded-xl px-6 font-bold text-md focus:bg-white" />
+                  <Input 
+                    placeholder="Your Name" 
+                    required 
+                    className="bg-slate-50 border-none h-14 rounded-xl px-6 font-bold text-md focus-visible:ring-2 focus-visible:ring-primary/5 transition-all" 
+                  />
                 </div>
                 <div className="space-y-2">
                   <label className="text-[10px] font-bold text-primary uppercase tracking-widest ml-1">Phone Number</label>
-                  <Input type="tel" placeholder="+216 -- --- ---" required className="bg-slate-50 border-none h-14 rounded-xl px-6 font-bold text-md focus:bg-white" />
+                  <div className="relative flex items-center bg-slate-50 rounded-xl border-none focus-within:ring-2 focus-within:ring-primary/5 transition-all">
+                    <div className="pl-6 flex items-center shrink-0">
+                      <span className="font-bold text-slate-400 text-md">+216</span>
+                      <div className="w-px h-5 bg-slate-200 mx-3" />
+                    </div>
+                    <Input 
+                      type="tel" 
+                      placeholder="00 000 000" 
+                      required 
+                      className="h-14 flex-1 bg-transparent border-none font-bold text-md focus-visible:ring-0 pl-0" 
+                    />
+                  </div>
                 </div>
                 <div className="space-y-2">
                   <label className="text-[10px] font-bold text-primary uppercase tracking-widest ml-1">Message</label>
                   <Textarea 
                     placeholder={inquiryType === 'contact' ? "I'm interested in this property..." : "I'd like to schedule a viewing on..."} 
-                    className="bg-slate-50 border-none rounded-xl h-32 px-6 py-4 font-medium text-md focus:bg-white"
+                    className="bg-slate-50 border-none rounded-xl h-32 px-6 py-4 font-medium text-md focus-visible:ring-2 focus-visible:ring-primary/5 transition-all"
                   />
                 </div>
-                <Button disabled={isSubmitting} className="w-full h-16 rounded-xl bg-primary text-white font-bold text-md gap-3 hover:scale-[1.01] transition-all">
+                <Button disabled={isSubmitting} className="w-full h-16 rounded-xl bg-primary text-white font-bold text-md gap-3 hover:scale-[1.01] transition-all shadow-lg shadow-primary/10">
                   {isSubmitting ? <Loader2 className="w-5 h-5 animate-spin" /> : (
                     <>
                       {inquiryType === 'contact' ? 'Send Inquiry' : 'Request Visit'}

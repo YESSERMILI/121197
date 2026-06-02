@@ -126,12 +126,15 @@ export default function LoginGateway() {
               
               <div className="space-y-5">
                 <Label className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#0F172A] ml-2">Phone Number</Label>
-                <div className="relative">
-                  <span className="absolute left-6 top-1/2 -translate-y-1/2 font-bold text-slate-400 text-lg">+216</span>
+                <div className="relative group flex items-center bg-slate-50 rounded-2xl border-none focus-within:ring-2 focus-within:ring-[#0F172A]/5 transition-all">
+                  <div className="pl-6 flex items-center shrink-0">
+                    <span className="font-bold text-slate-400 text-lg">+216</span>
+                    <div className="w-px h-6 bg-slate-200 mx-4" />
+                  </div>
                   <Input 
                     type="tel" 
                     placeholder="00 000 000" 
-                    className="h-16 rounded-2xl pl-16 font-bold text-lg bg-slate-50 border-none focus-visible:ring-2 focus-visible:ring-[#0F172A]/5 transition-all"
+                    className="h-16 flex-1 bg-transparent border-none font-bold text-lg focus-visible:ring-0 pl-0 rounded-none"
                     value={phone}
                     onChange={e => setPhone(e.target.value)}
                     required
