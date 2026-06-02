@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from 'next/link';
@@ -15,13 +14,13 @@ export function MobileNav() {
   const isOwner = pathname.startsWith('/dashboard');
 
   const visitorItems = [
-    { icon: Search, label: 'Search', href: '/listings' },
+    { icon: Search, label: 'Market', href: '/listings' },
     { icon: Heart, label: 'Saved', href: '/listings' },
     { icon: User, label: 'Profile', href: '/listings' },
   ];
 
   const ownerItems = [
-    { icon: LayoutDashboard, label: 'Dashboard', href: '/dashboard' },
+    { icon: LayoutDashboard, label: 'Stats', href: '/dashboard' },
     { icon: Search, label: 'Market', href: '/listings' },
     { icon: User, label: 'Account', href: '/dashboard' },
   ];
@@ -29,14 +28,14 @@ export function MobileNav() {
   const adminItems = [
     { icon: ShieldAlert, label: 'Admin', href: '/admin' },
     { icon: Search, label: 'Market', href: '/listings' },
-    { icon: User, label: 'Profile', href: '/admin' },
+    { icon: User, label: 'Users', href: '/admin' },
   ];
 
   const items = isAdmin ? adminItems : (isOwner ? ownerItems : visitorItems);
 
   return (
-    <div className="lg:hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-md">
-      <div className="bg-primary/95 backdrop-blur-xl border border-white/10 px-8 h-20 flex items-center justify-between shadow-[0_20px_50px_rgba(0,0,0,0.3)] rounded-[32px]">
+    <div className="lg:hidden fixed bottom-8 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm">
+      <div className="bg-white/95 backdrop-blur-xl border border-border/50 px-8 h-20 flex items-center justify-between shadow-[0_25px_60px_rgba(0,0,0,0.1)] rounded-[2.5rem]">
         {items.map((item) => {
           const isActive = pathname === item.href;
           return (
@@ -44,21 +43,17 @@ export function MobileNav() {
               key={item.label} 
               href={item.href}
               className={cn(
-                "flex flex-col items-center justify-center gap-1.5 transition-all duration-300 group",
-                isActive ? "scale-110" : "opacity-60 hover:opacity-100"
+                "flex flex-col items-center justify-center gap-1.5 transition-all",
+                isActive ? "text-secondary" : "text-muted-foreground opacity-60 hover:opacity-100"
               )}
             >
               <item.icon className={cn(
-                "w-5 h-5 transition-colors",
-                isActive ? "text-secondary stroke-[3px]" : "text-white/70"
+                "w-5 h-5",
+                isActive ? "stroke-[3px]" : ""
               )} />
-              <span className={cn(
-                "text-[9px] font-black uppercase tracking-widest",
-                isActive ? "text-white" : "text-white/50"
-              )}>
+              <span className="text-[9px] font-black uppercase tracking-widest">
                 {item.label}
               </span>
-              {isActive && <div className="absolute -bottom-2 w-1 h-1 rounded-full bg-secondary" />}
             </Link>
           );
         })}
