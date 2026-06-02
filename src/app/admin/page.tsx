@@ -56,8 +56,8 @@ const INITIAL_PENDING: PendingListing[] = [
     id: 'l101', 
     title: 'Luxury Family Apartment', 
     price: 8500, 
-    owner: 'Sarah Connor', 
-    building: 'Palm Residence', 
+    owner: 'SARAH CONNOR', 
+    building: 'PALM RESIDENCE', 
     unit: '1020', 
     area: 180,
     bedrooms: 3,
@@ -65,14 +65,14 @@ const INITIAL_PENDING: PendingListing[] = [
     floor: 10,
     type: 'rent',
     description: 'Spacious three-bedroom apartment with panoramic ocean views. Includes a modern kitchen and designer finishes throughout.',
-    amenities: ['24/7 Security', 'Infinity Pool', 'Private Parking']
+    amenities: ['24/7 SECURITY', 'INFINITY POOL', 'PRIVATE PARKING']
   },
   { 
     id: 'l102', 
     title: 'Modern Studio Suite', 
     price: 2100, 
-    owner: 'John Wick', 
-    building: 'Azure Heights', 
+    owner: 'JOHN WICK', 
+    building: 'AZURE HEIGHTS', 
     unit: '1021', 
     area: 75,
     bedrooms: 1,
@@ -80,7 +80,7 @@ const INITIAL_PENDING: PendingListing[] = [
     floor: 21,
     type: 'rent',
     description: 'Minimalist studio perfect for urban professionals. Features high ceilings and smart home integration.',
-    amenities: ['Gym Access', 'High-speed Internet', 'Concierge']
+    amenities: ['GYM ACCESS', 'HIGH-SPEED INTERNET', 'CONCIERGE']
   }
 ];
 
