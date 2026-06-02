@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -293,6 +292,13 @@ export default function AdminDashboard() {
         <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl p-0 border-none bg-white">
           {selectedListing && (
             <div className="space-y-0">
+              <DialogHeader className="sr-only">
+                <DialogTitle>{selectedListing.title}</DialogTitle>
+                <DialogDescription>
+                  Detailed view of the property listing for administrative review.
+                </DialogDescription>
+              </DialogHeader>
+
               <div className="relative h-72 w-full">
                 <Image src={`https://picsum.photos/seed/adm${selectedListing.id}/1200/800`} alt="Preview" fill className="object-cover" />
                 <div className="absolute top-6 left-6 flex gap-2">
@@ -415,4 +421,3 @@ function AdminStatCard({ label, val, icon: Icon, color }: any) {
     </div>
   );
 }
-
