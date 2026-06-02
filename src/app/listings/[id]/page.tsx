@@ -29,9 +29,13 @@ import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
 import { toast } from '@/hooks/use-toast';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 
 export default function ListingDetails({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
+  const searchParams = useSearchParams();
+  const fromDashboard = searchParams.get('from') === 'dashboard';
+  
   const listing = LISTINGS.find(l => l.id === id);
   const [isFavorite, setIsFavorite] = useState(false);
   const [inquiryType, setInquiryType] = useState<'contact' | 'visit'>('contact');
@@ -60,9 +64,12 @@ export default function ListingDetails({ params }: { params: Promise<{ id: strin
       <div className="pt-24 max-w-7xl mx-auto px-6">
         <header className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12 animate-in fade-in slide-in-from-bottom-4 duration-700">
           <div className="max-w-4xl">
-            <Link href="/listings" className="inline-flex items-center text-[10px] font-bold text-secondary hover:text-primary transition-colors gap-2 uppercase tracking-widest mb-6">
+            <Link 
+              href={fromDashboard ? "/dashboard" : "/listings"} 
+              className="inline-flex items-center text-[10px] font-bold text-secondary hover:text-primary transition-colors gap-2 uppercase tracking-[0.4em] mb-6"
+            >
               <ChevronLeft className="w-4 h-4" />
-              Back to Marketplace
+              {fromDashboard ? "Back to Portfolio" : "Back to Marketplace"}
             </Link>
             <h1 className="text-4xl md:text-5xl font-headline font-bold text-primary tracking-tight mb-4">
               {listing.title}
@@ -94,15 +101,15 @@ export default function ListingDetails({ params }: { params: Promise<{ id: strin
         </header>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 h-[400px] md:h-[600px] mb-16 animate-in fade-in zoom-in-95 duration-1000">
-          <div className="lg:col-span-8 relative rounded-2xl overflow-hidden shadow-sm group">
+          <div className="lg:col-span-8 relative rounded-[3rem] overflow-hidden shadow-sm group">
             <Image src={listing.images[0]} alt={listing.title} fill className="object-cover transition-transform duration-[3000ms] group-hover:scale-105" priority />
             <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
           </div>
           <div className="hidden lg:grid lg:col-span-4 grid-rows-2 gap-6">
-            <div className="relative rounded-2xl overflow-hidden shadow-sm">
+            <div className="relative rounded-[3rem] overflow-hidden shadow-sm">
               <Image src={listing.images[1] || listing.images[0]} alt="Interior" fill className="object-cover" />
             </div>
-            <div className="relative rounded-2xl overflow-hidden shadow-sm group cursor-pointer">
+            <div className="relative rounded-[3rem] overflow-hidden shadow-sm group cursor-pointer">
               <Image src={listing.images[0]} alt="Details" fill className="object-cover" />
               <div className="absolute inset-0 bg-primary/60 backdrop-blur-sm flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                 <LayoutGrid className="w-8 h-8 text-white mb-2" />
@@ -114,7 +121,7 @@ export default function ListingDetails({ params }: { params: Promise<{ id: strin
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-8 space-y-16">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 py-10 px-10 bg-white rounded-2xl border border-slate-100 shadow-sm">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 py-10 px-10 bg-white rounded-[3rem] border border-slate-50 shadow-sm">
               {[
                 { label: 'Bedrooms', val: `${listing.bedrooms} BR`, icon: Bed },
                 { label: 'Bathrooms', val: `${listing.bathrooms} BA`, icon: Bath },
@@ -152,7 +159,7 @@ export default function ListingDetails({ params }: { params: Promise<{ id: strin
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {building?.amenities.map((amenity, i) => (
-                  <div key={i} className="flex items-center gap-4 p-6 bg-white border border-slate-100 rounded-xl hover:border-secondary transition-all shadow-sm">
+                  <div key={i} className="flex items-center gap-4 p-6 bg-white border border-slate-50 rounded-2xl hover:border-secondary transition-all shadow-sm">
                     <CheckCircle2 className="w-5 h-5 text-green-500" />
                     <span className="font-bold text-primary">{amenity}</span>
                   </div>
@@ -162,7 +169,7 @@ export default function ListingDetails({ params }: { params: Promise<{ id: strin
           </div>
 
           <div className="lg:col-span-4">
-            <div className="sticky top-28 bg-white border border-slate-100 p-10 rounded-2xl shadow-xl">
+            <div className="sticky top-28 bg-white border border-slate-50 p-10 rounded-[3rem] shadow-xl">
               <div className="mb-8">
                 <div className="flex items-center gap-2 mb-3">
                   <div className="w-2 h-2 rounded-full bg-green-500" />
@@ -174,7 +181,7 @@ export default function ListingDetails({ params }: { params: Promise<{ id: strin
                 </div>
               </div>
 
-              <div className="flex p-1 bg-slate-100 rounded-xl mb-8">
+              <div className="flex p-1 bg-slate-50 rounded-xl mb-8">
                 <button 
                   onClick={() => setInquiryType('contact')}
                   className={`flex-1 h-12 rounded-lg text-[10px] font-bold uppercase tracking-widest transition-all ${inquiryType === 'contact' ? 'bg-white text-primary shadow-sm' : 'text-muted-foreground opacity-60'}`}
@@ -187,36 +194,36 @@ export default function ListingDetails({ params }: { params: Promise<{ id: strin
 
               <form onSubmit={handleInquiry} className="space-y-6">
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold text-primary uppercase tracking-widest ml-1">Full Name</label>
+                  <label className="text-[10px] font-bold text-primary uppercase tracking-[0.3em] ml-1">Full Name</label>
                   <Input 
                     placeholder="Your Name" 
                     required 
-                    className="bg-slate-50 border-none h-14 rounded-xl px-6 font-bold text-md focus-visible:ring-2 focus-visible:ring-primary/5 transition-all" 
+                    className="bg-slate-50 border-none h-16 rounded-2xl px-8 font-bold text-lg" 
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold text-primary uppercase tracking-widest ml-1">Phone Number</label>
-                  <div className="relative flex items-center bg-slate-50 rounded-xl border-none focus-within:ring-2 focus-within:ring-primary/5 transition-all">
-                    <div className="pl-6 flex items-center shrink-0">
-                      <span className="font-bold text-slate-400 text-md">+216</span>
-                      <div className="w-px h-5 bg-slate-200 mx-3" />
+                  <label className="text-[10px] font-bold text-primary uppercase tracking-[0.3em] ml-1">Phone Number</label>
+                  <div className="relative flex items-center bg-slate-50 rounded-2xl border-none">
+                    <div className="pl-8 flex items-center shrink-0">
+                      <span className="font-bold text-slate-400 text-lg">+216</span>
+                      <div className="w-px h-6 bg-slate-200 mx-4" />
                     </div>
                     <Input 
                       type="tel" 
                       placeholder="00 000 000" 
                       required 
-                      className="h-14 flex-1 bg-transparent border-none font-bold text-md focus-visible:ring-0 pl-0" 
+                      className="h-16 flex-1 bg-transparent border-none font-bold text-lg pl-0" 
                     />
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold text-primary uppercase tracking-widest ml-1">Message</label>
+                  <label className="text-[10px] font-bold text-primary uppercase tracking-[0.3em] ml-1">Message</label>
                   <Textarea 
                     placeholder={inquiryType === 'contact' ? "I'm interested in this property..." : "I'd like to schedule a viewing on..."} 
-                    className="bg-slate-50 border-none rounded-xl h-32 px-6 py-4 font-medium text-md focus-visible:ring-2 focus-visible:ring-primary/5 transition-all"
+                    className="bg-slate-50 border-none rounded-2xl h-40 px-8 py-6 font-medium text-lg"
                   />
                 </div>
-                <Button disabled={isSubmitting} className="w-full h-16 rounded-xl bg-primary text-white font-bold text-md gap-3 hover:scale-[1.01] transition-all shadow-lg shadow-primary/10">
+                <Button disabled={isSubmitting} className="w-full h-20 rounded-2xl bg-primary text-white font-bold text-lg gap-3 hover:scale-[1.01] transition-all shadow-xl shadow-primary/10">
                   {isSubmitting ? <Loader2 className="w-5 h-5 animate-spin" /> : (
                     <>
                       {inquiryType === 'contact' ? 'Send Inquiry' : 'Request Visit'}
@@ -226,13 +233,13 @@ export default function ListingDetails({ params }: { params: Promise<{ id: strin
                 </Button>
               </form>
 
-              <div className="mt-8 pt-8 border-t border-slate-100 flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-slate-100 overflow-hidden relative shadow-sm">
+              <div className="mt-10 pt-10 border-t border-slate-50 flex items-center gap-4">
+                <div className="w-14 h-14 rounded-2xl bg-slate-50 overflow-hidden relative shadow-sm">
                   <Image src="https://picsum.photos/seed/palm/100/100" alt="Agent" fill className="object-cover" />
                 </div>
                 <div>
-                  <p className="text-primary font-bold text-md leading-none">Palm Group Realty</p>
-                  <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-widest mt-1.5">Property Manager</p>
+                  <p className="text-primary font-bold text-lg leading-none">Palm Group Realty</p>
+                  <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-[0.4em] mt-2">Property Manager</p>
                 </div>
               </div>
             </div>
