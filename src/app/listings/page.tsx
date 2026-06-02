@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useMemo, useCallback } from 'react';
@@ -6,7 +7,7 @@ import { ListingCard } from '@/components/listings/ListingCard';
 import { LISTINGS } from '@/app/lib/mock-data';
 import { FilterSidebar } from '@/components/search/FilterSidebar';
 import { MobileNav } from '@/components/layout/MobileNav';
-import { SlidersHorizontal, ArrowUpDown, SearchX, MapPin, Sparkles } from 'lucide-react';
+import { SlidersHorizontal, ArrowUpDown, SearchX } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 
@@ -15,7 +16,8 @@ export default function ListingsFeed() {
   const [filters, setFilters] = useState({
     type: 'all',
     priceMax: 10000000,
-    bedrooms: 'Any'
+    bedrooms: 'Any',
+    buildingId: 'all'
   });
 
   const handleFilterChange = useCallback((newFilters: typeof filters) => {
@@ -28,17 +30,20 @@ export default function ListingsFeed() {
 
   const filteredListings = useMemo(() => {
     return LISTINGS.filter((listing) => {
+      const q = searchQuery.toLowerCase();
       const matchesSearch = 
-        listing.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        listing.description.toLowerCase().includes(searchQuery.toLowerCase());
+        listing.title.toLowerCase().includes(q) ||
+        listing.description.toLowerCase().includes(q) ||
+        listing.type.toLowerCase().includes(q);
       
       const matchesType = filters.type === 'all' || listing.type === filters.type;
       const matchesPrice = listing.price <= filters.priceMax;
       const matchesBedrooms = 
         filters.bedrooms === 'Any' || 
         (filters.bedrooms === '3+' ? listing.bedrooms >= 3 : listing.bedrooms.toString() === filters.bedrooms);
+      const matchesBuilding = filters.buildingId === 'all' || listing.buildingId === filters.buildingId;
 
-      return matchesSearch && matchesType && matchesPrice && matchesBedrooms;
+      return matchesSearch && matchesType && matchesPrice && matchesBedrooms && matchesBuilding;
     });
   }, [searchQuery, filters]);
 
@@ -56,8 +61,8 @@ export default function ListingsFeed() {
             <div>
               <p className="text-[11px] font-black uppercase tracking-[0.2em] text-secondary mb-2">Marketplace Discovery</p>
               <h1 className="text-3xl md:text-5xl font-headline font-black text-primary tracking-tighter">
-                Available Properties
-                <span className="text-muted-foreground/30 font-light ml-3">/ {filteredListings.length} units</span>
+                Available Units
+                <span className="text-muted-foreground/30 font-light ml-3">/ {filteredListings.length} properties</span>
               </h1>
             </div>
             
@@ -74,7 +79,7 @@ export default function ListingsFeed() {
           </div>
 
           <div className="flex items-center gap-2 mb-10 overflow-x-auto pb-4 scrollbar-hide">
-            {['All Hubs', 'Downtown', 'Beachside', 'Financial', 'Uptown'].map((area, i) => (
+            {['All Hubs', 'Downtown Core', 'Beachside Front', 'Financial District', 'Uptown Village'].map((area, i) => (
               <Badge key={i} className={`cursor-pointer px-5 h-9 rounded-xl text-[10px] font-black uppercase tracking-widest border transition-all ${
                 i === 0 
                   ? 'bg-primary text-white border-primary shadow-lg shadow-primary/10' 
@@ -102,7 +107,7 @@ export default function ListingsFeed() {
               </p>
               <Button 
                 onClick={() => {
-                  setFilters({ type: 'all', priceMax: 10000000, bedrooms: 'Any' });
+                  setFilters({ type: 'all', priceMax: 10000000, bedrooms: 'Any', buildingId: 'all' });
                   setSearchQuery('');
                 }}
                 className="mt-10 rounded-2xl px-10 h-14 font-black text-xs uppercase tracking-widest bg-primary text-white shadow-xl shadow-primary/10 hover:scale-105 active:scale-95 transition-all"

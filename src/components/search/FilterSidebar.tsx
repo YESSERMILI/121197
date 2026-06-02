@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Label } from '@/components/ui/label';
@@ -8,13 +9,14 @@ import { useState, useEffect, useRef } from 'react';
 import { Filter, RotateCcw, Home, Building2, MapPin, Sparkles } from 'lucide-react';
 
 interface FilterSidebarProps {
-  onFilterChange: (filters: { type: string; priceMax: number; bedrooms: string }) => void;
+  onFilterChange: (filters: { type: string; priceMax: number; bedrooms: string; buildingId: string }) => void;
 }
 
 export function FilterSidebar({ onFilterChange }: FilterSidebarProps) {
   const [priceMax, setPriceMax] = useState(10000000);
   const [activeType, setActiveType] = useState('all');
   const [bedrooms, setBedrooms] = useState('Any');
+  const [selectedBuildingId, setSelectedBuildingId] = useState('all');
 
   const onFilterChangeRef = useRef(onFilterChange);
   useEffect(() => {
@@ -22,14 +24,26 @@ export function FilterSidebar({ onFilterChange }: FilterSidebarProps) {
   }, [onFilterChange]);
 
   useEffect(() => {
-    onFilterChangeRef.current({ type: activeType, priceMax, bedrooms });
-  }, [activeType, priceMax, bedrooms]);
+    onFilterChangeRef.current({ 
+      type: activeType, 
+      priceMax, 
+      bedrooms, 
+      buildingId: selectedBuildingId 
+    });
+  }, [activeType, priceMax, bedrooms, selectedBuildingId]);
 
   const resetFilters = () => {
     setActiveType('all');
     setPriceMax(10000000);
     setBedrooms('Any');
+    setSelectedBuildingId('all');
   };
+
+  const HUBS = [
+    { id: 'b1', name: 'Azure Heights', count: 14, icon: Building2 },
+    { id: 'b2', name: 'Palm Residence', count: 8, icon: MapPin },
+    { id: 'b3', name: 'Skyline Plaza', count: 12, icon: Sparkles },
+  ];
 
   return (
     <div className="space-y-12 pb-20 animate-in fade-in slide-in-from-left-4 duration-700">
@@ -38,7 +52,7 @@ export function FilterSidebar({ onFilterChange }: FilterSidebarProps) {
           <div className="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center shadow-md">
             <Filter className="w-4 h-4" />
           </div>
-          Filters
+          Refine
         </h2>
         <Button 
           variant="ghost" 
@@ -51,10 +65,7 @@ export function FilterSidebar({ onFilterChange }: FilterSidebarProps) {
       </div>
 
       <div className="space-y-6">
-        <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-primary/60 flex items-center gap-2">
-          Listing Type
-          <Sparkles className="w-3 h-3 text-secondary/40" />
-        </h3>
+        <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-primary/60">Transaction</h3>
         <div className="grid grid-cols-3 gap-1 p-1 bg-accent/40 rounded-2xl border border-accent/20">
           {['all', 'rent', 'sale'].map((t) => (
             <button
@@ -76,7 +87,7 @@ export function FilterSidebar({ onFilterChange }: FilterSidebarProps) {
 
       <div className="space-y-8">
         <div className="flex justify-between items-end">
-          <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-primary/60">Budget Ceiling</h3>
+          <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-primary/60">Budget Max</h3>
           <span className="text-xl font-black text-secondary tracking-tighter">${priceMax.toLocaleString()}</span>
         </div>
         <Slider 
@@ -95,7 +106,7 @@ export function FilterSidebar({ onFilterChange }: FilterSidebarProps) {
       <Separator className="bg-border/40" />
 
       <div className="space-y-6">
-        <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-primary/60">Bedroom Count</h3>
+        <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-primary/60">Bedrooms</h3>
         <div className="grid grid-cols-4 gap-2">
           {['Any', '1', '2', '3+'].map((num) => (
             <button 
@@ -116,21 +127,29 @@ export function FilterSidebar({ onFilterChange }: FilterSidebarProps) {
       <Separator className="bg-border/40" />
 
       <div className="space-y-8">
-        <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-primary/60">Popular Hubs</h3>
+        <h3 className="text-[11px] font-black uppercase tracking-[0.2em] text-primary/60">Building Hubs</h3>
         <div className="space-y-3">
-          {[
-            { name: 'Downtown Core', count: 14, icon: Building2 },
-            { name: 'Beachside Front', count: 8, icon: MapPin },
-            { name: 'Financial District', count: 12, icon: Sparkles },
-          ].map((loc) => (
-            <button key={loc.name} className="w-full flex items-center justify-between p-4 rounded-2xl bg-white border border-border/50 hover:border-secondary/20 hover:bg-secondary/[0.02] group transition-all duration-300">
+          {HUBS.map((loc) => (
+            <button 
+              key={loc.id} 
+              onClick={() => setSelectedBuildingId(selectedBuildingId === loc.id ? 'all' : loc.id)}
+              className={`w-full flex items-center justify-between p-4 rounded-2xl border transition-all duration-300 group ${
+                selectedBuildingId === loc.id 
+                  ? 'bg-secondary/5 border-secondary text-secondary shadow-md' 
+                  : 'bg-white border-border/50 hover:border-secondary/20 hover:bg-secondary/[0.02] text-primary/80'
+              }`}
+            >
               <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-xl bg-accent/50 flex items-center justify-center group-hover:bg-secondary group-hover:text-white transition-all shadow-sm">
+                <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all shadow-sm ${
+                  selectedBuildingId === loc.id ? 'bg-secondary text-white' : 'bg-accent/50 group-hover:bg-secondary group-hover:text-white'
+                }`}>
                   <loc.icon className="w-5 h-5" />
                 </div>
-                <p className="text-sm font-black text-primary/80 group-hover:text-primary transition-colors">{loc.name}</p>
+                <p className="text-sm font-black transition-colors">{loc.name}</p>
               </div>
-              <span className="text-[10px] font-black text-primary/20 group-hover:text-secondary transition-colors">{loc.count}</span>
+              <span className={`text-[10px] font-black transition-colors ${
+                selectedBuildingId === loc.id ? 'text-secondary' : 'text-primary/20 group-hover:text-secondary'
+              }`}>{loc.count}</span>
             </button>
           ))}
         </div>

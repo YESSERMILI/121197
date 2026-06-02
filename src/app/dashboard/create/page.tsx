@@ -48,12 +48,12 @@ export default function CreateListingWizard() {
   });
 
   const nextStep = () => {
-    if (step === 1 && !formData.title) {
-      toast({ variant: "destructive", title: "Missing Information", description: "Please enter a title." });
+    if (step === 1 && (!formData.title || !formData.price)) {
+      toast({ variant: "destructive", title: "Missing Information", description: "Headline and Price are required." });
       return;
     }
     if (step === 2 && !formData.apartmentId) {
-      toast({ variant: "destructive", title: "Asset Selection Required", description: "Link an ERP apartment." });
+      toast({ variant: "destructive", title: "Asset Selection Required", description: "Please link a verified ERP unit." });
       return;
     }
     setStep(s => s + 1);
@@ -99,20 +99,20 @@ export default function CreateListingWizard() {
         buildingAmenities: bld?.amenities || ['Luxury Amenities'],
       });
       setFormData(prev => ({ ...prev, description: result.description }));
-      toast({ title: "AI Content Generated", description: "Listing copy optimized for conversion." });
+      toast({ title: "AI Copy Ready", description: "The description has been optimized for high conversion." });
     } catch (error) {
-      toast({ variant: "destructive", title: "AI Service Unavailable" });
+      toast({ variant: "destructive", title: "AI Service Temporarily Unavailable" });
     } finally {
       setIsGenerating(false);
     }
   };
 
   const steps = [
-    { id: 1, name: 'Core', icon: Info },
+    { id: 1, name: 'Basic Info', icon: Info },
     { id: 2, name: 'ERP Asset', icon: Layers },
-    { id: 3, name: 'Media', icon: ImageIcon },
+    { id: 3, name: 'Media Portfolio', icon: ImageIcon },
     { id: 4, name: 'Narrative', icon: FileText },
-    { id: 5, name: 'Final', icon: Send },
+    { id: 5, name: 'Verification', icon: Send },
   ];
 
   const renderStep = () => {
@@ -121,14 +121,14 @@ export default function CreateListingWizard() {
         return (
           <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500">
             <div>
-              <h2 className="text-4xl font-headline font-black text-primary tracking-tighter mb-4">Base Information</h2>
-              <p className="text-muted-foreground font-medium text-lg">Define the transaction and core headline.</p>
+              <h2 className="text-4xl font-headline font-black text-primary tracking-tighter mb-4">Core Attributes</h2>
+              <p className="text-muted-foreground font-medium text-lg">Define the primary market position of your listing.</p>
             </div>
             <div className="space-y-8">
               <div className="space-y-3">
-                <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-primary ml-1">Listing Headline</Label>
+                <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-primary ml-1">Market Headline</Label>
                 <Input 
-                  placeholder="e.g. Skyline Penthouse with Floor-to-Ceiling Windows" 
+                  placeholder="e.g. Ultra-Modern Penthouse with Panoramic Skyline Views" 
                   className="bg-accent/50 border-none h-16 rounded-2xl px-8 font-bold text-lg shadow-sm focus-visible:ring-secondary/20"
                   value={formData.title}
                   onChange={e => setFormData({...formData, title: e.target.value})}
@@ -136,7 +136,7 @@ export default function CreateListingWizard() {
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="space-y-3">
-                  <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-primary ml-1">Transaction Type</Label>
+                  <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-primary ml-1">Transaction Category</Label>
                   <Select onValueChange={v => setFormData({...formData, type: v as any})} defaultValue={formData.type}>
                     <SelectTrigger className="bg-accent/50 border-none h-16 rounded-2xl px-8 font-bold text-lg focus:ring-secondary/20">
                       <SelectValue placeholder="Select type" />
@@ -148,7 +148,7 @@ export default function CreateListingWizard() {
                   </Select>
                 </div>
                 <div className="space-y-3">
-                  <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-primary ml-1">Target Price (USD)</Label>
+                  <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-primary ml-1">Asking Price (USD)</Label>
                   <Input 
                     type="number" 
                     placeholder="0.00" 
@@ -165,15 +165,15 @@ export default function CreateListingWizard() {
         return (
           <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500">
             <div>
-              <h2 className="text-4xl font-headline font-black text-primary tracking-tighter mb-4">ERP Asset Link</h2>
-              <p className="text-muted-foreground font-medium text-lg">Select the building and specific unit from your portfolio.</p>
+              <h2 className="text-4xl font-headline font-black text-primary tracking-tighter mb-4">Portfolio Link</h2>
+              <p className="text-muted-foreground font-medium text-lg">Connect this listing to a verified unit from your ERP synchronization.</p>
             </div>
             <div className="grid grid-cols-1 gap-10">
               <div className="space-y-3">
-                <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-primary ml-1">Select Building Portfolio</Label>
+                <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-primary ml-1">Select Building Property</Label>
                 <Select onValueChange={v => setFormData({...formData, buildingId: v, apartmentId: ''})} defaultValue={formData.buildingId}>
                   <SelectTrigger className="bg-accent/50 border-none h-16 rounded-2xl px-8 font-bold text-lg">
-                    <SelectValue placeholder="Browse buildings..." />
+                    <SelectValue placeholder="Choose a building..." />
                   </SelectTrigger>
                   <SelectContent className="rounded-2xl border-accent shadow-xl">
                     {BUILDINGS.map(b => (
@@ -185,7 +185,7 @@ export default function CreateListingWizard() {
               
               {formData.buildingId && (
                 <div className="space-y-4 animate-in fade-in duration-300">
-                  <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-primary ml-1">Available Inventory Units</Label>
+                  <Label className="text-[10px] font-black uppercase tracking-[0.2em] text-primary ml-1">Verified ERP Units</Label>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                     {availableApartments.map(apt => (
                       <button
@@ -207,21 +207,21 @@ export default function CreateListingWizard() {
 
               {formData.apartmentId && (
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-8 p-10 bg-white rounded-[40px] border border-accent shadow-sm animate-in zoom-in-95 duration-500">
-                  <div className="space-y-1">
-                    <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Configuration</p>
-                    <p className="font-black text-primary text-xl">{formData.bedrooms} Beds, {formData.bathrooms} Baths</p>
+                  <div className="space-y-1 text-center md:text-left">
+                    <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Config</p>
+                    <p className="font-black text-primary text-xl">{formData.bedrooms} BR, {formData.bathrooms} BA</p>
                   </div>
-                  <div className="space-y-1">
-                    <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Internal Area</p>
+                  <div className="space-y-1 text-center md:text-left">
+                    <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Internal Size</p>
                     <p className="font-black text-primary text-xl">{formData.surface} m²</p>
                   </div>
-                  <div className="space-y-1">
-                    <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Position</p>
-                    <p className="font-black text-primary text-xl">Floor {formData.floor}</p>
+                  <div className="space-y-1 text-center md:text-left">
+                    <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Floor Position</p>
+                    <p className="font-black text-primary text-xl">Level {formData.floor}</p>
                   </div>
-                  <div className="space-y-1">
-                    <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Status</p>
-                    <Badge className="bg-green-100 text-green-600 border-none font-black text-[10px]">VERIFIED ASSET</Badge>
+                  <div className="space-y-1 text-center md:text-left">
+                    <p className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Validation</p>
+                    <Badge className="bg-green-100 text-green-600 border-none font-black text-[10px] h-6">VERIFIED</Badge>
                   </div>
                 </div>
               )}
@@ -232,16 +232,16 @@ export default function CreateListingWizard() {
         return (
           <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500">
             <div>
-              <h2 className="text-4xl font-headline font-black text-primary tracking-tighter mb-4">Media Portfolio</h2>
-              <p className="text-muted-foreground font-medium text-lg">Upload professional assets to showcase the unit.</p>
+              <h2 className="text-4xl font-headline font-black text-primary tracking-tighter mb-4">Media Assets</h2>
+              <p className="text-muted-foreground font-medium text-lg">Upload high-resolution photography and floor plans.</p>
             </div>
             <div className="border-4 border-dashed border-accent rounded-[60px] p-24 flex flex-col items-center justify-center bg-accent/20 group hover:bg-accent/30 hover:border-secondary/20 transition-all cursor-pointer">
               <div className="w-24 h-24 rounded-[32px] bg-white shadow-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
                 <Upload className="w-10 h-10 text-secondary" />
               </div>
-              <h3 className="text-2xl font-headline font-black text-primary mb-3">Drop High-Res Photos Here</h3>
-              <p className="text-muted-foreground font-bold text-sm tracking-widest uppercase">JPG, PNG, WEBP • MAX 20MB</p>
-              <Button className="mt-10 rounded-2xl h-14 px-12 bg-primary text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-primary/10">Browse Library</Button>
+              <h3 className="text-2xl font-headline font-black text-primary mb-3">Drop Professional Media Here</h3>
+              <p className="text-muted-foreground font-bold text-sm tracking-widest uppercase text-center">Drag files or click to browse. JPG, PNG, WEBP (Max 25MB)</p>
+              <Button className="mt-10 rounded-2xl h-14 px-12 bg-primary text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-primary/10">Launch Library</Button>
             </div>
           </div>
         );
@@ -250,8 +250,8 @@ export default function CreateListingWizard() {
           <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div>
-                <h2 className="text-4xl font-headline font-black text-primary tracking-tighter mb-4">Market Narrative</h2>
-                <p className="text-muted-foreground font-medium text-lg">Craft a compelling story about the lifestyle and features.</p>
+                <h2 className="text-4xl font-headline font-black text-primary tracking-tighter mb-4">Market Copy</h2>
+                <p className="text-muted-foreground font-medium text-lg">Craft a narrative that highlights lifestyle and key features.</p>
               </div>
               <Button 
                 type="button"
@@ -260,18 +260,18 @@ export default function CreateListingWizard() {
                 className="rounded-2xl bg-secondary text-white font-black h-16 px-10 shadow-2xl shadow-secondary/20 hover:scale-[1.02] active:scale-95 transition-all gap-4"
               >
                 {isGenerating ? <Loader2 className="w-6 h-6 animate-spin" /> : <Sparkles className="w-6 h-6" />}
-                AI Copywriter
+                AI Engine
               </Button>
             </div>
             <div className="relative">
               <Textarea 
-                placeholder="Start typing the property story..." 
+                placeholder="Start typing or use the AI Engine to generate a draft..." 
                 className="bg-white border border-accent min-h-[400px] rounded-[48px] px-12 py-12 font-medium text-xl leading-relaxed focus-visible:ring-1 focus-visible:ring-secondary/20 shadow-sm"
                 value={formData.description}
                 onChange={e => setFormData({...formData, description: e.target.value})}
               />
               <div className="absolute bottom-8 right-12 text-[10px] font-black uppercase tracking-widest text-muted-foreground/30">
-                {formData.description.length} Characters
+                {formData.description.length} CHARACTERS
               </div>
             </div>
           </div>
@@ -280,34 +280,34 @@ export default function CreateListingWizard() {
         return (
           <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500">
             <div>
-              <h2 className="text-4xl font-headline font-black text-primary tracking-tighter mb-4">Verification</h2>
-              <p className="text-muted-foreground font-medium text-lg">Review and confirm the final details before market launch.</p>
+              <h2 className="text-4xl font-headline font-black text-primary tracking-tighter mb-4">Final Verification</h2>
+              <p className="text-muted-foreground font-medium text-lg">Review the marketplace view before sending for approval.</p>
             </div>
             <div className="bg-white p-12 rounded-[60px] border border-accent shadow-2xl shadow-primary/5">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
                 <div className="space-y-10">
                   <div className="space-y-2">
                     <p className="text-[11px] font-black uppercase tracking-[0.3em] text-muted-foreground">Market Title</p>
-                    <h4 className="text-3xl font-headline font-black text-primary leading-tight">{formData.title || 'Draft: Untitled Listing'}</h4>
+                    <h4 className="text-3xl font-headline font-black text-primary leading-tight">{formData.title || 'Untitled Draft'}</h4>
                   </div>
                   <div className="flex gap-16">
                     <div className="space-y-2">
-                      <p className="text-[11px] font-black uppercase tracking-[0.3em] text-muted-foreground">Asking Price</p>
+                      <p className="text-[11px] font-black uppercase tracking-[0.3em] text-muted-foreground">Listing Price</p>
                       <p className="text-3xl font-black text-primary tracking-tighter">${Number(formData.price).toLocaleString()}</p>
                     </div>
                     <div className="space-y-2">
-                      <p className="text-[11px] font-black uppercase tracking-[0.3em] text-muted-foreground">Transaction</p>
-                      <Badge className="bg-primary text-white uppercase font-black tracking-widest text-[10px] px-5 h-9 flex items-center">{formData.type}</Badge>
+                      <p className="text-[11px] font-black uppercase tracking-[0.3em] text-muted-foreground">Type</p>
+                      <Badge className="bg-primary text-white uppercase font-black tracking-widest text-[9px] px-3 py-1 h-7 flex items-center">{formData.type}</Badge>
                     </div>
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-8 bg-accent/20 p-10 rounded-[40px]">
                   <div className="space-y-2">
-                    <p className="text-[11px] font-black uppercase tracking-[0.3em] text-muted-foreground">Config</p>
+                    <p className="text-[11px] font-black uppercase tracking-[0.3em] text-muted-foreground">Configuration</p>
                     <p className="text-lg font-black text-primary">{formData.bedrooms} BR, {formData.bathrooms} BA</p>
                   </div>
                   <div className="space-y-2">
-                    <p className="text-[11px] font-black uppercase tracking-[0.3em] text-muted-foreground">Internal Size</p>
+                    <p className="text-[11px] font-black uppercase tracking-[0.3em] text-muted-foreground">Unit Size</p>
                     <p className="text-lg font-black text-primary">{formData.surface} m²</p>
                   </div>
                 </div>
@@ -320,7 +320,7 @@ export default function CreateListingWizard() {
               <div>
                 <p className="text-lg font-black text-orange-900">Governance Review Required</p>
                 <p className="text-sm font-medium text-orange-800/70 leading-relaxed mt-2 max-w-2xl">
-                  This listing will be reviewed by an administrator for policy compliance. Approval typically takes 2-4 hours during business days.
+                  As a quality measure, all listings are reviewed by the administration for data accuracy before going live. This typically takes 2-4 business hours.
                 </p>
               </div>
             </div>
@@ -368,7 +368,7 @@ export default function CreateListingWizard() {
           <div className="mt-24 flex justify-between items-center pt-12 border-t border-accent">
             {step > 1 ? (
               <Button onClick={prevStep} variant="ghost" className="text-muted-foreground hover:text-primary font-black uppercase tracking-widest text-xs h-16 px-10 rounded-2xl gap-3">
-                <ChevronLeft className="w-6 h-6" /> Previous Phase
+                <ChevronLeft className="w-6 h-6" /> Back
               </Button>
             ) : <div />}
             
@@ -378,10 +378,10 @@ export default function CreateListingWizard() {
               </Button>
             ) : (
               <Button onClick={() => {
-                toast({ title: "Submission Successful", description: "Your property has entered the verification queue." });
+                toast({ title: "Submission Received", description: "Your property has entered the verification queue." });
                 router.push('/dashboard');
               }} className="rounded-[40px] bg-secondary hover:bg-secondary/90 text-white px-24 h-24 font-black text-2xl gap-4 shadow-[0_30px_60px_rgba(37,99,235,0.3)] hover:scale-105 active:scale-95 transition-all">
-                Market Launch
+                Launch Market
                 <Send className="w-7 h-7" />
               </Button>
             )}
