@@ -36,7 +36,9 @@ import { inquirySummaryForOwner } from '@/ai/flows/inquiry-summary-for-owner';
 type UserRole = 'registered_user' | 'owner' | 'admin';
 
 export default function UnifiedDashboard() {
-  const [role, setRole] = useState<UserRole>('owner');
+  // In a real app, this would be derived from the auth context.
+  // For the prototype dashboard, we default to 'owner' view.
+  const [role] = useState<UserRole>('owner');
   const [isSummarizing, setIsSummarizing] = useState<string | null>(null);
 
   const handleSummarizeLead = async (leadId: string, message: string) => {
@@ -70,21 +72,12 @@ export default function UnifiedDashboard() {
             </h1>
           </div>
           
-          <div className="flex items-center gap-4 bg-accent/30 p-2 rounded-2xl border border-accent">
-            <span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground px-2">Switch View</span>
-            <div className="flex gap-1">
-              {(['registered_user', 'owner', 'admin'] as const).map((r) => (
-                <button 
-                  key={r}
-                  onClick={() => setRole(r)}
-                  className={`w-9 h-9 rounded-xl flex items-center justify-center text-xs font-black transition-all ${
-                    role === r ? 'bg-primary text-white scale-105 shadow-lg' : 'bg-white text-muted-foreground hover:bg-white/80'
-                  }`}
-                >
-                  {r[0].toUpperCase()}
-                </button>
-              ))}
+          <div className="flex items-center gap-4 bg-accent/30 p-4 rounded-2xl border border-accent">
+            <div className="text-right">
+              <p className="text-sm font-black text-primary uppercase">Palm Group Realty</p>
+              <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Property Owner</p>
             </div>
+            <div className="w-12 h-12 rounded-2xl bg-primary text-white flex items-center justify-center font-black">PG</div>
           </div>
         </header>
 
@@ -96,7 +89,6 @@ export default function UnifiedDashboard() {
               {role === 'owner' && <TabsTrigger value="leads" className="rounded-xl h-full px-8 font-bold data-[state=active]:bg-primary data-[state=active]:text-white">Incoming Leads</TabsTrigger>}
               {role === 'registered_user' && <TabsTrigger value="favorites" className="rounded-xl h-full px-8 font-bold data-[state=active]:bg-primary data-[state=active]:text-white">Favorites</TabsTrigger>}
               {role === 'registered_user' && <TabsTrigger value="visits" className="rounded-xl h-full px-8 font-bold data-[state=active]:bg-primary data-[state=active]:text-white">Visits</TabsTrigger>}
-              {role === 'admin' && <TabsTrigger value="approvals" className="rounded-xl h-full px-8 font-bold data-[state=active]:bg-primary data-[state=active]:text-white">Queue</TabsTrigger>}
             </TabsList>
             
             {role === 'owner' && (
@@ -117,13 +109,6 @@ export default function UnifiedDashboard() {
                   <StatCard label="New Inquiries" val="28" icon={MessageSquare} color="text-purple-500" />
                   <StatCard label="Total Reach" val="12.4K" icon={Eye} color="text-green-500" />
                   <StatCard label="Success Rate" val="2.4%" icon={TrendingUp} color="text-orange-500" />
-                </>
-              ) : role === 'admin' ? (
-                <>
-                  <StatCard label="Global Listings" val="142" icon={Home} color="text-blue-500" />
-                  <StatCard label="Approvals" val="8" icon={Clock} color="text-orange-500" />
-                  <StatCard label="Verified Owners" val="24" icon={User} color="text-purple-500" />
-                  <StatCard label="Active Users" val="850" icon={ShieldCheck} color="text-green-500" />
                 </>
               ) : (
                 <>
@@ -155,7 +140,7 @@ export default function UnifiedDashboard() {
                             </div>
                             <div>
                               <p className="text-lg font-black text-primary mb-1">New interest in Azure Heights</p>
-                              <p className="text-xs text-muted-foreground font-bold uppercase tracking-widest">Inquiry from Sarah Parker • 45m ago</p>
+                              <p className="text-xs text-muted-foreground font-bold uppercase tracking-widest">Inquiry from Sarah Parker • {i + 1}h ago</p>
                             </div>
                           </div>
                           <ChevronRight className="w-6 h-6 text-muted-foreground/30 group-hover:text-primary group-hover:translate-x-1 transition-all" />
@@ -254,49 +239,6 @@ export default function UnifiedDashboard() {
                     ))}
                  </div>
               </Card>
-            </TabsContent>
-          )}
-
-          {role === 'admin' && (
-            <TabsContent value="approvals" className="animate-in fade-in duration-500">
-               <div className="grid grid-cols-1 gap-8">
-                  {[1, 2].map((_, i) => (
-                    <Card key={i} className="rounded-[40px] border-accent overflow-hidden shadow-xl shadow-primary/5 flex flex-col md:flex-row bg-white hover:border-secondary/20 transition-all group">
-                      <div className="w-full md:w-80 h-64 relative overflow-hidden shrink-0">
-                        <Image src={`https://picsum.photos/seed/adm${i}/600/400`} alt="Pending" fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                        <Badge className="absolute top-6 left-6 bg-white/90 backdrop-blur-md text-primary font-black uppercase tracking-widest text-[9px]">Submission #{4020 + i}</Badge>
-                      </div>
-                      <div className="flex-1 p-10 flex flex-col justify-between">
-                        <div className="flex justify-between items-start mb-6">
-                           <div>
-                             <h4 className="text-2xl font-headline font-black text-primary mb-2">Modern Loft in Downtown</h4>
-                             <p className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                               <User className="w-4 h-4" /> Submitted by Alex Rivera
-                             </p>
-                           </div>
-                           <Badge className="bg-orange-100 text-orange-600 border-none h-8 px-4 uppercase text-[10px] font-black shadow-sm">Review Needed</Badge>
-                        </div>
-                        <div className="flex gap-4 mb-10">
-                           <div className="px-6 py-3 bg-accent rounded-2xl text-xs font-black text-primary">$1,200/mo</div>
-                           <div className="px-6 py-3 bg-accent rounded-2xl text-xs font-black text-primary">Studio • 45m²</div>
-                        </div>
-                        <div className="flex flex-wrap gap-4 pt-8 border-t border-accent/50">
-                           <Button 
-                             onClick={() => toast({ title: "Approved", description: "Listing is now live." })}
-                             className="rounded-2xl bg-green-500 hover:bg-green-600 text-white font-black px-10 h-14 gap-3 shadow-lg shadow-green-500/10"
-                           >
-                             <CheckCircle2 className="w-5 h-5" /> Approve
-                           </Button>
-                           <Button variant="outline" className="rounded-2xl border-accent text-destructive hover:bg-destructive/5 font-black px-8 h-14 gap-2">
-                             <XCircle className="w-5 h-5" /> Reject
-                           </Button>
-                           <Button variant="ghost" className="rounded-2xl font-black px-8 h-14 hover:bg-accent">Preview Listing</Button>
-                        </div>
-                      </div>
-                    </Card>
-                  ))}
-               </div>
             </TabsContent>
           )}
         </Tabs>
