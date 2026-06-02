@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Badge } from '@/components/ui/badge';
 import { 
   ChevronRight, 
   ChevronLeft, 
@@ -22,7 +23,8 @@ import {
   FileText, 
   Send,
   Info,
-  Layers
+  Layers,
+  Clock
 } from 'lucide-react';
 import { aiGeneratedListingDescription } from '@/ai/flows/ai-generated-listing-description';
 import { toast } from '@/hooks/use-toast';
