@@ -1,8 +1,9 @@
+
 "use client";
 
 import { Slider } from '@/components/ui/slider';
 import { useState, useEffect, useRef } from 'react';
-import { RotateCcw, Building2, MapPin, Bed, Bath } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 
 interface FilterSidebarProps {
   onFilterChange: (filters: { 
@@ -49,7 +50,7 @@ export function FilterSidebar({ onFilterChange }: FilterSidebarProps) {
   };
 
   return (
-    <div className="flex flex-col h-full space-y-8 pr-2">
+    <div className="flex flex-col h-full space-y-7 pr-2 overflow-visible">
       <div className="flex items-center justify-between">
         <h2 className="text-xl font-headline font-bold text-primary">Filters</h2>
         <button 
@@ -61,7 +62,7 @@ export function FilterSidebar({ onFilterChange }: FilterSidebarProps) {
         </button>
       </div>
 
-      <div className="space-y-3">
+      <div className="space-y-2.5">
         <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">Property Type</label>
         <div className="flex p-1 bg-slate-100 rounded-xl h-12">
           {['all', 'rent', 'sale'].map((t) => (
@@ -85,17 +86,19 @@ export function FilterSidebar({ onFilterChange }: FilterSidebarProps) {
           <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">Max Budget</label>
           <span className="text-sm font-bold text-primary">${priceMax.toLocaleString()}</span>
         </div>
-        <Slider 
-          value={[priceMax]} 
-          max={10000000} 
-          step={100000}
-          onValueChange={(vals) => setPriceMax(vals[0])}
-        />
+        <div className="px-1">
+          <Slider 
+            value={[priceMax]} 
+            max={10000000} 
+            step={100000}
+            onValueChange={(vals) => setPriceMax(vals[0])}
+          />
+        </div>
       </div>
 
       <div className="grid grid-cols-2 gap-4">
-        <div className="space-y-3">
-          <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">Beds</label>
+        <div className="space-y-2.5">
+          <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">Bedrooms</label>
           <div className="grid grid-cols-2 gap-1.5">
             {['Any', '1', '2', '3+'].map((num) => (
               <button 
@@ -103,7 +106,7 @@ export function FilterSidebar({ onFilterChange }: FilterSidebarProps) {
                 onClick={() => setBedrooms(num)}
                 className={`rounded-lg h-9 text-[10px] font-bold uppercase border transition-all ${
                   bedrooms === num 
-                    ? 'bg-primary text-white border-primary' 
+                    ? 'bg-primary text-white border-primary shadow-sm' 
                     : 'bg-white text-muted-foreground border-slate-100 hover:border-slate-200'
                 }`}
               >
@@ -112,8 +115,8 @@ export function FilterSidebar({ onFilterChange }: FilterSidebarProps) {
             ))}
           </div>
         </div>
-        <div className="space-y-3">
-          <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">Baths</label>
+        <div className="space-y-2.5">
+          <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">Bathrooms</label>
           <div className="grid grid-cols-2 gap-1.5">
             {['Any', '1', '2', '3+'].map((num) => (
               <button 
@@ -121,7 +124,7 @@ export function FilterSidebar({ onFilterChange }: FilterSidebarProps) {
                 onClick={() => setBathrooms(num)}
                 className={`rounded-lg h-9 text-[10px] font-bold uppercase border transition-all ${
                   bathrooms === num 
-                    ? 'bg-primary text-white border-primary' 
+                    ? 'bg-primary text-white border-primary shadow-sm' 
                     : 'bg-white text-muted-foreground border-slate-100 hover:border-slate-200'
                 }`}
               >
@@ -137,12 +140,14 @@ export function FilterSidebar({ onFilterChange }: FilterSidebarProps) {
           <label className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">Max Area</label>
           <span className="text-sm font-bold text-primary">{surfaceMax} m²</span>
         </div>
-        <Slider 
-          value={[surfaceMax]} 
-          max={500} 
-          step={10}
-          onValueChange={(vals) => setSurfaceMax(vals[0])}
-        />
+        <div className="px-1">
+          <Slider 
+            value={[surfaceMax]} 
+            max={500} 
+            step={10}
+            onValueChange={(vals) => setSurfaceMax(vals[0])}
+          />
+        </div>
       </div>
     </div>
   );

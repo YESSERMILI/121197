@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -5,7 +6,7 @@ import { Navbar } from '@/components/layout/Navbar';
 import { MobileNav } from '@/components/layout/MobileNav';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import { 
   MessageSquare, 
   Home, 
@@ -14,10 +15,8 @@ import {
   Eye, 
   Sparkles,
   ChevronRight,
-  MoreVertical,
-  Activity,
-  Layers,
-  Clock
+  Clock,
+  UserCheck
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -52,7 +51,7 @@ export default function OwnerDashboard() {
           <div>
             <p className="text-[10px] font-bold uppercase tracking-widest text-secondary mb-2">Owner Portal</p>
             <h1 className="text-4xl font-headline font-bold text-primary tracking-tight">
-              My <span className="text-secondary">Properties</span>
+              My <span className="text-secondary">Portfolio</span>
             </h1>
           </div>
           
@@ -66,9 +65,9 @@ export default function OwnerDashboard() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
           <StatCard label="Live Listings" val="8" icon={Home} color="text-blue-500" />
-          <StatCard label="New Inquiries" val="42" icon={MessageSquare} color="text-purple-500" />
+          <StatCard label="Total Inquiries" val="42" icon={MessageSquare} color="text-purple-500" />
           <StatCard label="Property Views" val="18.9K" icon={Eye} color="text-green-500" />
-          <StatCard label="Monthly Growth" val="+12%" icon={TrendingUp} color="text-orange-500" />
+          <StatCard label="Portfolio Growth" val="+12%" icon={TrendingUp} color="text-orange-500" />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
@@ -111,11 +110,11 @@ export default function OwnerDashboard() {
                          size="sm"
                          onClick={() => handleSummarizeLead(lead.id, lead.msg)}
                          disabled={isSummarizing === lead.id}
-                         className="rounded-lg h-9 px-4 text-[10px] font-bold uppercase tracking-widest border-slate-200"
+                         className="rounded-full h-9 px-4 text-[10px] font-bold uppercase tracking-widest border-slate-200"
                        >
                          {isSummarizing === lead.id ? <Clock className="w-3 h-3 animate-spin" /> : "AI Summary"}
                        </Button>
-                       <Button size="sm" className="rounded-lg h-9 px-6 text-[10px] font-bold uppercase tracking-widest bg-primary text-white ml-auto sm:ml-0">Contact</Button>
+                       <Button size="sm" className="rounded-full h-9 px-6 text-[10px] font-bold uppercase tracking-widest bg-primary text-white ml-auto sm:ml-0">Contact</Button>
                     </div>
                   </div>
                 ))}
@@ -129,21 +128,21 @@ export default function OwnerDashboard() {
                  <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
                     <Sparkles className="w-5 h-5 text-secondary" />
                  </div>
-                 <h3 className="text-xl font-bold tracking-tight">AI Insights</h3>
-                 <p className="text-sm text-white/60 leading-relaxed font-medium">Interest in Downtown studios has surged by 24% this week. Consider adjusting your feature tags.</p>
+                 <h3 className="text-xl font-bold tracking-tight">Market Intelligence</h3>
+                 <p className="text-sm text-white/60 leading-relaxed font-medium">Interest in Downtown studios has surged by 24% this week. Consider promoting your Azure units.</p>
                  <Button className="w-full rounded-xl bg-secondary hover:bg-secondary/90 text-white font-bold h-11 text-[10px] uppercase tracking-widest">Analyze Market</Button>
                </div>
             </Card>
 
             <Card className="rounded-2xl border-slate-100 p-8 flex flex-col items-center text-center bg-white shadow-sm">
               <div className="w-16 h-16 rounded-2xl bg-slate-50 flex items-center justify-center mb-4 border border-slate-100">
-                <Home className="w-8 h-8 text-primary" />
+                <UserCheck className="w-8 h-8 text-primary" />
               </div>
               <h3 className="text-lg font-bold text-primary">Palm Group Realty</h3>
               <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-widest mb-6">Verified Property Owner</p>
               <div className="grid grid-cols-2 gap-3 w-full">
-                 <Button variant="outline" className="rounded-lg h-10 border-slate-200 font-bold text-[10px] uppercase tracking-widest">Profile</Button>
-                 <Button variant="outline" className="rounded-lg h-10 border-slate-200 font-bold text-[10px] uppercase tracking-widest">Billing</Button>
+                 <Button variant="outline" className="rounded-xl h-10 border-slate-200 font-bold text-[10px] uppercase tracking-widest">Profile</Button>
+                 <Button variant="outline" className="rounded-xl h-10 border-slate-200 font-bold text-[10px] uppercase tracking-widest">Settings</Button>
               </div>
             </Card>
           </div>
@@ -202,9 +201,9 @@ function ListingManagerCard({ listing }: { listing: any }) {
            </div>
            <div className="flex items-center gap-2">
               <Link href={`/listings/${listing.id}`}>
-                <Button variant="outline" size="sm" className="rounded-lg h-9 px-4 font-bold text-[10px] uppercase tracking-widest border-slate-200">View</Button>
+                <Button variant="outline" size="sm" className="rounded-full h-9 px-4 font-bold text-[10px] uppercase tracking-widest border-slate-200">View</Button>
               </Link>
-              <Button size="sm" className="rounded-lg h-9 px-4 font-bold text-[10px] uppercase tracking-widest bg-primary text-white">Edit</Button>
+              <Button size="sm" className="rounded-full h-9 px-4 font-bold text-[10px] uppercase tracking-widest bg-primary text-white">Edit</Button>
            </div>
         </div>
       </div>

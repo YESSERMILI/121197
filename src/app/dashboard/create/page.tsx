@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -207,8 +208,12 @@ export default function CreateListingWizard() {
               {formData.apartmentId && (
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-6 p-8 bg-white rounded-2xl border border-slate-100 shadow-sm animate-in zoom-in-95 duration-500">
                   <div className="space-y-1">
-                    <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">Beds/Baths</p>
-                    <p className="font-bold text-primary">{formData.bedrooms} BR, {formData.bathrooms} BA</p>
+                    <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">Bedrooms</p>
+                    <p className="font-bold text-primary">{formData.bedrooms} BR</p>
+                  </div>
+                  <div className="space-y-1">
+                    <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">Bathrooms</p>
+                    <p className="font-bold text-primary">{formData.bathrooms} BA</p>
                   </div>
                   <div className="space-y-1">
                     <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">Area</p>
@@ -217,10 +222,6 @@ export default function CreateListingWizard() {
                   <div className="space-y-1">
                     <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">Floor</p>
                     <p className="font-bold text-primary">Level {formData.floor}</p>
-                  </div>
-                  <div className="space-y-1">
-                    <p className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground">Status</p>
-                    <Badge className="bg-green-100 text-green-600 border-none font-bold text-[10px] h-6">VERIFIED</Badge>
                   </div>
                 </div>
               )}
@@ -240,7 +241,7 @@ export default function CreateListingWizard() {
               </div>
               <h3 className="text-xl font-bold text-primary mb-2">Drop Photos Here</h3>
               <p className="text-muted-foreground font-bold text-[10px] uppercase tracking-widest text-center">Drag files or click to browse (Max 25MB per file)</p>
-              <Button className="mt-8 rounded-xl h-12 px-8 bg-primary text-white font-bold text-[10px] uppercase tracking-widest">Browse Files</Button>
+              <Button className="mt-8 rounded-full h-12 px-8 bg-primary text-white font-bold text-[10px] uppercase tracking-widest">Browse Files</Button>
             </div>
           </div>
         );
@@ -256,7 +257,7 @@ export default function CreateListingWizard() {
                 type="button"
                 onClick={handleGenerateDescription} 
                 disabled={isGenerating}
-                className="rounded-xl bg-secondary text-white font-bold h-12 px-6 shadow-md hover:scale-[1.01] transition-all gap-2"
+                className="rounded-full bg-secondary text-white font-bold h-12 px-6 shadow-md hover:scale-[1.01] transition-all gap-2"
               >
                 {isGenerating ? <Loader2 className="w-5 h-5 animate-spin" /> : <Sparkles className="w-5 h-5" />}
                 Use AI Assistant
@@ -299,7 +300,7 @@ export default function CreateListingWizard() {
                 </div>
                 <div className="grid grid-cols-2 gap-6 bg-slate-50 p-8 rounded-xl">
                   <div className="space-y-1">
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Rooms</p>
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Configuration</p>
                     <p className="text-md font-bold text-primary">{formData.bedrooms} BR, {formData.bathrooms} BA</p>
                   </div>
                   <div className="space-y-1">
@@ -367,14 +368,14 @@ export default function CreateListingWizard() {
             ) : <div />}
             
             {step < 5 ? (
-              <Button onClick={nextStep} className="rounded-xl bg-primary text-white px-10 h-14 font-bold text-md gap-3 shadow-lg shadow-primary/10">
+              <Button onClick={nextStep} className="rounded-full bg-primary text-white px-10 h-14 font-bold text-md gap-3 shadow-lg shadow-primary/10">
                 Continue <ChevronRight className="w-5 h-5" />
               </Button>
             ) : (
               <Button onClick={() => {
                 toast({ title: "Listing Submitted", description: "Your property has been sent for review." });
                 router.push('/dashboard');
-              }} className="rounded-xl bg-secondary text-white px-12 h-16 font-bold text-lg gap-3 shadow-xl shadow-secondary/20">
+              }} className="rounded-full bg-secondary text-white px-12 h-16 font-bold text-lg gap-3 shadow-xl shadow-secondary/20">
                 Submit Listing
                 <Send className="w-5 h-5" />
               </Button>
