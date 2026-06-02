@@ -1,0 +1,35 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "Luxury modern penthouse at night",
+      "imageUrl": "https://picsum.photos/seed/nexkey-hero/1920/1080",
+      "imageHint": "luxury penthouse"
+    },
+    {
+      "id": "apartment-1",
+      "description": "Modern minimalist living room",
+      "imageUrl": "https://picsum.photos/seed/apt1/800/600",
+      "imageHint": "modern interior"
+    },
+    {
+      "id": "apartment-2",
+      "description": "Spacious kitchen with marble island",
+      "imageUrl": "https://picsum.photos/seed/apt2/800/600",
+      "imageHint": "luxury kitchen"
+    },
+    {
+      "id": "apartment-3",
+      "description": "Bedroom with panoramic city view",
+      "imageUrl": "https://picsum.photos/seed/apt3/800/600",
+      "imageHint": "bedroom view"
+    },
+    {
+      "id": "building-1",
+      "description": "Sleek glass skyscraper",
+      "imageUrl": "https://picsum.photos/seed/bld1/800/600",
+      "imageHint": "modern skyscraper"
+    }
+  ]
+}
