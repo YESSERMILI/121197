@@ -237,75 +237,75 @@ export default function AdminDashboard() {
       </div>
 
       <Dialog open={isDetailsOpen} onOpenChange={setIsDetailsOpen}>
-        <DialogContent className="max-w-[850px] w-[95vw] rounded-[4rem] p-0 border-none bg-white shadow-2xl overflow-hidden flex flex-col max-h-[95vh] outline-none">
+        <DialogContent className="max-w-[780px] w-[95vw] rounded-[3rem] p-0 border-none bg-white shadow-2xl overflow-hidden flex flex-col max-h-[90vh] outline-none">
           {selectedListing && (
             <div className="flex flex-col h-full overflow-hidden">
               <DialogHeader className="sr-only">
                 <DialogTitle>{selectedListing.title}</DialogTitle>
               </DialogHeader>
 
-              {/* Header: Badges, Title & Meta */}
-              <div className="px-14 pt-14 pb-8 flex justify-between items-start bg-white">
-                <div className="space-y-6 max-w-2xl">
-                  <div className="flex gap-3">
-                    <Badge className="bg-white border border-slate-100 text-[#0F172A] uppercase font-bold text-[10px] tracking-[0.2em] px-6 h-9 rounded-full shadow-sm">
+              {/* Header: Compact Metadata & Title */}
+              <div className="px-10 pt-10 pb-6 flex justify-between items-start bg-white">
+                <div className="space-y-4 max-w-xl">
+                  <div className="flex gap-2">
+                    <Badge className="bg-white border border-slate-100 text-[#0F172A] uppercase font-bold text-[9px] tracking-[0.15em] px-4 h-7 rounded-full">
                       {selectedListing.type}
                     </Badge>
-                    <Badge className="bg-secondary text-white uppercase font-bold text-[10px] tracking-[0.2em] px-6 h-9 border-none shadow-md rounded-full">
+                    <Badge className="bg-secondary text-white uppercase font-bold text-[9px] tracking-[0.15em] px-4 h-7 border-none rounded-full shadow-sm">
                       Pending
                     </Badge>
                   </div>
-                  <h2 className="text-6xl font-headline font-bold text-[#0F172A] tracking-tighter leading-tight">{selectedListing.title}</h2>
-                  <div className="flex flex-col gap-4">
-                    <div className="flex items-center gap-2 text-[11px] font-bold text-secondary uppercase tracking-[0.2em]">
-                      <MapPin className="w-4 h-4" /> 
+                  <h2 className="text-3xl md:text-4xl font-headline font-bold text-[#0F172A] tracking-tighter leading-tight">{selectedListing.title}</h2>
+                  <div className="flex flex-col gap-2">
+                    <div className="flex items-center gap-2 text-[10px] font-bold text-secondary uppercase tracking-[0.15em]">
+                      <MapPin className="w-3.5 h-3.5" /> 
                       {selectedListing.building}, Unit #{selectedListing.unit}
                     </div>
-                    <div className="flex items-center gap-3">
-                      <Circle className="w-1.5 h-1.5 fill-slate-300 text-slate-300" />
-                      <span className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.4em]">Submitted by <span className="text-[#0F172A]">{selectedListing.owner}</span></span>
+                    <div className="flex items-center gap-2">
+                      <Circle className="w-1 h-1 fill-slate-300 text-slate-300" />
+                      <span className="text-[9px] font-bold text-slate-400 uppercase tracking-[0.2em]">Submitted by <span className="text-[#0F172A]">{selectedListing.owner}</span></span>
                     </div>
                   </div>
                 </div>
-                <div className="w-56 h-40 relative rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white shrink-0 -mt-2">
-                  <Image src={`https://picsum.photos/seed/adm${selectedListing.id}/500/400`} alt="Preview" fill className="object-cover" />
+                <div className="w-40 h-28 relative rounded-2xl overflow-hidden shadow-lg border-2 border-white shrink-0 -mt-1">
+                  <Image src={`https://picsum.photos/seed/adm${selectedListing.id}/400/300`} alt="Preview" fill className="object-cover" />
                 </div>
               </div>
 
-              {/* Spec Grid: Signature Light Gray Section */}
-              <div className="px-14 pb-10">
-                <div className="grid grid-cols-4 gap-6 p-10 bg-slate-50 rounded-[3rem] border border-slate-50/50">
-                  <SpecItem icon={Bed} value={`${selectedListing.bedrooms} BR`} label="Bedrooms" />
-                  <SpecItem icon={Bath} value={`${selectedListing.bathrooms} BA`} label="Bathrooms" />
-                  <SpecItem icon={Maximize} value={`${selectedListing.area} m²`} label="Surface" />
-                  <SpecItem icon={Building2} value={`Floor ${selectedListing.floor}`} label="Level" />
+              {/* Spec Grid: Compact Mechanical Insets */}
+              <div className="px-10 pb-6">
+                <div className="grid grid-cols-4 gap-4 p-6 bg-slate-50 rounded-[2rem] border border-slate-50/50">
+                  <SpecItem icon={Bed} value={`${selectedListing.bedrooms}`} label="BR" />
+                  <SpecItem icon={Bath} value={`${selectedListing.bathrooms}`} label="BA" />
+                  <SpecItem icon={Maximize} value={`${selectedListing.area}`} label="m²" />
+                  <SpecItem icon={Building2} value={`${selectedListing.floor}`} label="Lvl" />
                 </div>
               </div>
 
-              {/* Description & Amenities: Split Layout */}
-              <div className="px-14 pb-12 grid grid-cols-2 gap-16 overflow-hidden">
-                <div className="space-y-5">
-                  <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-2xl bg-slate-50 flex items-center justify-center">
-                      <Info className="w-5 h-5 text-[#0F172A]" />
+              {/* Description & Amenities: Split Content */}
+              <div className="px-10 pb-8 grid grid-cols-2 gap-10 overflow-hidden">
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2">
+                    <div className="w-8 h-8 rounded-xl bg-slate-50 flex items-center justify-center">
+                      <Info className="w-4 h-4 text-[#0F172A]" />
                     </div>
-                    <h4 className="text-xl font-bold text-[#0F172A] tracking-tight">Property Summary</h4>
+                    <h4 className="text-md font-bold text-[#0F172A] tracking-tight">Summary</h4>
                   </div>
-                  <p className="text-lg text-slate-500 leading-relaxed font-medium line-clamp-3">
+                  <p className="text-sm text-slate-500 leading-relaxed font-medium line-clamp-3">
                     {selectedListing.description}
                   </p>
                 </div>
 
-                <div className="space-y-5">
-                  <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-2xl bg-slate-50 flex items-center justify-center">
-                      <CheckCircle2 className="w-5 h-5 text-[#0F172A]" />
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2">
+                    <div className="w-8 h-8 rounded-xl bg-slate-50 flex items-center justify-center">
+                      <CheckCircle2 className="w-4 h-4 text-[#0F172A]" />
                     </div>
-                    <h4 className="text-xl font-bold text-[#0F172A] tracking-tight">Verified Amenities</h4>
+                    <h4 className="text-md font-bold text-[#0F172A] tracking-tight">Amenities</h4>
                   </div>
-                  <div className="flex flex-wrap gap-2.5">
-                    {selectedListing.amenities.map((item, i) => (
-                      <Badge key={i} variant="outline" className="border-slate-100 text-[#0F172A] font-bold text-[9px] uppercase tracking-[0.2em] px-5 h-10 rounded-2xl bg-white shadow-sm">
+                  <div className="flex flex-wrap gap-1.5">
+                    {selectedListing.amenities.slice(0, 3).map((item, i) => (
+                      <Badge key={i} variant="outline" className="border-slate-100 text-[#0F172A] font-bold text-[8px] uppercase tracking-[0.1em] px-3 h-7 rounded-lg bg-white">
                         {item}
                       </Badge>
                     ))}
@@ -313,33 +313,33 @@ export default function AdminDashboard() {
                 </div>
               </div>
 
-              {/* Footer: Price & Signature Buttons */}
-              <div className="px-14 py-12 bg-white border-t border-slate-50 flex items-center justify-between mt-auto">
+              {/* Footer: Compact Valuation & Actions */}
+              <div className="px-10 py-8 bg-white border-t border-slate-50 flex items-center justify-between mt-auto">
                 <div className="flex flex-col">
-                  <span className="text-[10px] text-slate-400 font-bold uppercase tracking-[0.4em] mb-2">Valuation Breakdown</span>
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-7xl font-headline font-bold text-[#0F172A] tracking-tighter">
+                  <span className="text-[8px] text-slate-400 font-bold uppercase tracking-[0.3em] mb-1">Valuation Breakdown</span>
+                  <div className="flex items-baseline gap-1">
+                    <span className="text-4xl font-headline font-bold text-[#0F172A] tracking-tighter">
                       ${selectedListing.price.toLocaleString()}
                     </span>
-                    <span className="text-xl text-slate-400 font-bold uppercase tracking-widest">
+                    <span className="text-xs text-slate-400 font-bold uppercase tracking-widest">
                       {selectedListing.type === 'rent' ? '/MO' : 'TOTAL'}
                     </span>
                   </div>
                 </div>
                 
-                <div className="flex items-center gap-6">
+                <div className="flex items-center gap-3">
                   <Button 
                     variant="outline"
                     onClick={() => handleAction(selectedListing.id, 'reject')}
-                    className="rounded-full border-2 border-slate-50 text-[#EF4444] hover:bg-red-50 hover:border-red-200 h-24 px-12 font-bold text-[13px] uppercase tracking-[0.3em] gap-3 shadow-sm transition-all"
+                    className="rounded-full border border-slate-100 text-[#EF4444] hover:bg-red-50 hover:border-red-200 h-14 px-8 font-bold text-[11px] uppercase tracking-[0.15em] gap-2 shadow-sm transition-all"
                   >
-                    <XCircle className="w-6 h-6" /> Reject
+                    <XCircle className="w-5 h-5" /> Reject
                   </Button>
                   <Button 
                     onClick={() => handleAction(selectedListing.id, 'approve')}
-                    className="rounded-full bg-[#10B981] hover:bg-[#059669] text-white font-bold h-24 px-16 text-[13px] uppercase tracking-[0.3em] gap-3 shadow-[0_30px_60px_rgba(16,185,129,0.25)] hover:-translate-y-1 transition-all"
+                    className="rounded-full bg-[#10B981] hover:bg-[#059669] text-white font-bold h-14 px-10 text-[11px] uppercase tracking-[0.15em] gap-2 shadow-md hover:-translate-y-0.5 transition-all"
                   >
-                    <CheckCircle2 className="w-6 h-6" /> Approve Listing
+                    <CheckCircle2 className="w-5 h-5" /> Approve
                   </Button>
                 </div>
               </div>
@@ -356,23 +356,23 @@ export default function AdminDashboard() {
 function SpecItem({ icon: Icon, value, label }: { icon: any, value: string, label: string }) {
   return (
     <div className="flex flex-col items-center">
-      <div className="w-16 h-16 rounded-[1.25rem] bg-white flex items-center justify-center mb-4 text-[#0F172A] shadow-sm border border-slate-50/50">
-        <Icon className="w-8 h-8 stroke-[1.5]" />
+      <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center mb-2 text-[#0F172A] shadow-sm border border-slate-100/50">
+        <Icon className="w-5 h-5 stroke-[2]" />
       </div>
-      <p className="text-3xl font-black text-[#0F172A] tracking-tighter">{value}</p>
-      <p className="text-[10px] text-slate-400 uppercase font-bold tracking-[0.3em] mt-2">{label}</p>
+      <p className="text-xl font-bold text-[#0F172A] tracking-tighter">{value}</p>
+      <p className="text-[8px] text-slate-400 uppercase font-bold tracking-[0.2em]">{label}</p>
     </div>
   );
 }
 
 function AdminStatCard({ label, val, icon: Icon, color }: any) {
   return (
-    <div className="bg-white rounded-[2.5rem] border border-slate-50 p-8 shadow-sm group hover:border-secondary transition-all">
-      <div className={`w-14 h-14 rounded-2xl bg-slate-50 flex items-center justify-center mb-6 border border-slate-50 group-hover:bg-primary group-hover:text-white transition-colors ${color}`}>
-        <Icon className="w-7 h-7" />
+    <div className="bg-white rounded-[2rem] border border-slate-50 p-6 shadow-sm group hover:border-secondary transition-all">
+      <div className={`w-12 h-12 rounded-xl bg-slate-50 flex items-center justify-center mb-4 border border-slate-50 group-hover:bg-primary group-hover:text-white transition-colors ${color}`}>
+        <Icon className="w-6 h-6" />
       </div>
-      <h3 className="text-4xl font-bold text-primary tracking-tighter mb-1">{val}</h3>
-      <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-[0.3em]">{label}</p>
+      <h3 className="text-3xl font-bold text-primary tracking-tighter mb-1">{val}</h3>
+      <p className="text-[9px] text-muted-foreground uppercase font-bold tracking-[0.2em]">{label}</p>
     </div>
   );
 }
