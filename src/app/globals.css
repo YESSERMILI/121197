@@ -23,7 +23,7 @@
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
     --ring: 221 83% 53%;
-    --radius: 1.5rem;
+    --radius: 2.5rem;
   }
 }
 
@@ -42,12 +42,16 @@
   }
 }
 
+.premium-pill {
+  @apply bg-white/70 backdrop-blur-3xl border border-white/20 shadow-[0_40px_80px_rgba(0,0,0,0.06)] rounded-full transition-all duration-500;
+}
+
 .premium-card {
   @apply bg-white border border-border/60 shadow-[0_10px_30px_rgba(0,0,0,0.02)] rounded-[2.5rem] transition-all duration-500 hover:shadow-[0_40px_80px_rgba(0,0,0,0.08)] hover:-translate-y-1;
 }
 
-.glass-card {
-  @apply bg-white/70 backdrop-blur-2xl border border-white/20 shadow-2xl;
+.label-caps {
+  @apply text-[10px] font-black uppercase tracking-[0.4em] text-secondary;
 }
 
 .scrollbar-hide::-webkit-scrollbar {
@@ -58,7 +62,6 @@
   scrollbar-width: none;
 }
 
-/* Custom Scrollbar for non-hidden areas */
 ::-webkit-scrollbar {
   width: 6px;
 }
