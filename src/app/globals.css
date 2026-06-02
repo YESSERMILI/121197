@@ -22,7 +22,7 @@
     --destructive-foreground: 210 40% 98%;
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 47.4% 11.2%;
+    --ring: 221 83% 53%;
     --radius: 1.5rem;
   }
 }
@@ -34,8 +34,8 @@
   body {
     @apply bg-[#FDFDFD] text-foreground font-body antialiased;
     background-image: 
-      radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.03) 0px, transparent 50%),
-      radial-gradient(at 100% 100%, rgba(37, 99, 235, 0.03) 0px, transparent 50%);
+      radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.02) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(37, 99, 235, 0.02) 0px, transparent 50%);
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-headline font-extrabold tracking-tighter;
@@ -43,7 +43,7 @@
 }
 
 .premium-card {
-  @apply bg-white border border-border/50 shadow-[0_20px_50px_rgba(0,0,0,0.04)] rounded-[2.5rem] transition-all duration-500 hover:shadow-[0_40px_80px_rgba(0,0,0,0.08)] hover:-translate-y-1;
+  @apply bg-white border border-border/60 shadow-[0_10px_30px_rgba(0,0,0,0.02)] rounded-[2.5rem] transition-all duration-500 hover:shadow-[0_30px_60px_rgba(0,0,0,0.05)] hover:-translate-y-1;
 }
 
 .scrollbar-hide::-webkit-scrollbar {

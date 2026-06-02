@@ -18,7 +18,6 @@ export default function ListingsFeed() {
     bedrooms: 'Any'
   });
 
-  // Stable callback to prevent infinite re-render loops with FilterSidebar's useEffect
   const handleFilterChange = useCallback((newFilters: typeof filters) => {
     setFilters(newFilters);
   }, []);
@@ -34,9 +33,7 @@ export default function ListingsFeed() {
         listing.description.toLowerCase().includes(searchQuery.toLowerCase());
       
       const matchesType = filters.type === 'all' || listing.type === filters.type;
-      
       const matchesPrice = listing.price <= filters.priceMax;
-      
       const matchesBedrooms = 
         filters.bedrooms === 'Any' || 
         (filters.bedrooms === '3+' ? listing.bedrooms >= 3 : listing.bedrooms.toString() === filters.bedrooms);
@@ -50,72 +47,67 @@ export default function ListingsFeed() {
       <Navbar onSearch={handleSearch} />
       
       <main className="pt-[72px] max-w-[1440px] mx-auto px-4 md:px-6 flex gap-10">
-        {/* Desktop Filter Sidebar - High-End Minimalist Design */}
-        <aside className="hidden lg:block w-[300px] sticky top-[72px] h-[calc(100vh-72px)] py-10 overflow-y-auto border-r border-accent/50 pr-8 scrollbar-hide">
+        <aside className="hidden lg:block w-[320px] sticky top-[72px] h-[calc(100vh-72px)] py-10 overflow-y-auto border-r border-border/40 pr-8 scrollbar-hide">
           <FilterSidebar onFilterChange={handleFilterChange} />
         </aside>
 
-        {/* Listings Feed */}
         <div className="flex-1 py-10 pb-24 lg:pb-12">
-          {/* Marketplace Header */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
             <div>
-              <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.3em] text-secondary mb-4">
-                <Sparkles className="w-3 h-3" />
-                Curated Selection
-              </div>
-              <h1 className="text-4xl md:text-5xl font-headline font-black text-primary tracking-tighter flex items-baseline gap-4">
-                Available Units
-                <span className="text-muted-foreground/30 font-medium text-lg tracking-normal">/ {filteredListings.length} properties found</span>
+              <p className="text-[11px] font-black uppercase tracking-[0.2em] text-secondary mb-2">Marketplace Discovery</p>
+              <h1 className="text-3xl md:text-5xl font-headline font-black text-primary tracking-tighter">
+                Available Properties
+                <span className="text-muted-foreground/30 font-light ml-3">/ {filteredListings.length} units</span>
               </h1>
             </div>
             
-            <div className="flex items-center gap-4">
-              <Button variant="outline" className="rounded-2xl border-accent h-12 px-6 gap-2 text-xs font-black uppercase tracking-widest lg:hidden hover:bg-accent">
+            <div className="flex items-center gap-3">
+              <Button variant="outline" className="rounded-xl border-border h-11 px-4 gap-2 text-sm font-bold md:hidden hover:bg-accent">
                 <SlidersHorizontal className="w-4 h-4" />
                 Filters
               </Button>
-              <div className="flex items-center gap-3 px-6 h-12 bg-accent/30 rounded-2xl text-[10px] font-black text-primary cursor-pointer hover:bg-white hover:shadow-xl hover:shadow-primary/5 transition-all border border-transparent hover:border-accent uppercase tracking-widest">
+              <div className="flex items-center gap-2 px-4 h-11 bg-accent/60 rounded-xl text-[10px] font-black text-primary/60 cursor-pointer hover:bg-accent hover:text-primary transition-all uppercase tracking-widest border border-transparent hover:border-border/60">
                 <ArrowUpDown className="w-4 h-4 text-secondary" />
-                Sort: Recommended
+                SORT: RECOMMENDED
               </div>
             </div>
           </div>
 
-          {/* Quick Area Tags */}
-          <div className="flex items-center gap-3 mb-12 overflow-x-auto pb-4 scrollbar-hide">
-            {['All Areas', 'Downtown', 'Beachside', 'Financial District', 'Uptown', 'Suburban'].map((area, i) => (
-              <Badge key={i} variant={i === 0 ? "default" : "outline"} className="cursor-pointer px-6 h-10 rounded-xl text-[10px] font-black uppercase tracking-widest border-accent hover:border-secondary transition-colors shrink-0">
+          <div className="flex items-center gap-2 mb-10 overflow-x-auto pb-4 scrollbar-hide">
+            {['All Hubs', 'Downtown', 'Beachside', 'Financial', 'Uptown'].map((area, i) => (
+              <Badge key={i} className={`cursor-pointer px-5 h-9 rounded-xl text-[10px] font-black uppercase tracking-widest border transition-all ${
+                i === 0 
+                  ? 'bg-primary text-white border-primary shadow-lg shadow-primary/10' 
+                  : 'bg-white text-primary/40 border-border/60 hover:border-secondary hover:text-secondary'
+              }`}>
                 {area}
               </Badge>
             ))}
           </div>
 
-          {/* Listings Grid - Balanced Visual Weight */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-8">
             {filteredListings.map((listing) => (
               <ListingCard key={listing.id} listing={listing} />
             ))}
           </div>
 
-          {/* Empty State */}
           {filteredListings.length === 0 && (
             <div className="flex flex-col items-center justify-center py-40 text-center animate-in fade-in zoom-in-95 duration-700">
-              <div className="w-32 h-32 bg-accent/30 rounded-[3rem] flex items-center justify-center mb-10 border border-accent/20">
-                <SearchX className="w-12 h-12 text-muted-foreground/30" />
+              <div className="w-24 h-24 bg-accent/40 rounded-[2.5rem] flex items-center justify-center mb-8 border border-border/40">
+                <SearchX className="w-10 h-10 text-primary/20" />
               </div>
-              <h3 className="text-3xl font-headline font-black text-primary tracking-tight">No results found</h3>
-              <p className="text-muted-foreground font-medium mt-3 max-w-sm text-lg leading-relaxed">
-                Try adjusting your filters or location to find more luxury properties in our portfolio.
+              <h3 className="text-2xl font-headline font-black text-primary tracking-tight">Zero matches found</h3>
+              <p className="text-muted-foreground font-medium mt-2 max-w-sm text-base leading-relaxed">
+                Adjust your filters or area selection to find available premium units.
               </p>
               <Button 
                 onClick={() => {
                   setFilters({ type: 'all', priceMax: 10000000, bedrooms: 'Any' });
                   setSearchQuery('');
                 }}
-                className="mt-12 rounded-[2rem] px-16 h-16 font-black text-xs uppercase tracking-widest bg-primary text-white shadow-2xl shadow-primary/10 hover:scale-105 active:scale-95 transition-all"
+                className="mt-10 rounded-2xl px-10 h-14 font-black text-xs uppercase tracking-widest bg-primary text-white shadow-xl shadow-primary/10 hover:scale-105 active:scale-95 transition-all"
               >
-                Reset All Parameters
+                Reset Marketplace
               </Button>
             </div>
           )}
