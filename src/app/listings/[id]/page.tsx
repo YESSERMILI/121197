@@ -20,7 +20,10 @@ import {
   Loader2,
   ChevronLeft,
   LayoutGrid,
-  Info
+  Info,
+  TrendingUp,
+  Users,
+  Eye
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -68,7 +71,7 @@ export default function ListingDetails({ params }: { params: Promise<{ id: strin
               className="inline-flex items-center text-[10px] font-bold text-secondary hover:text-primary transition-colors gap-2 uppercase tracking-[0.4em] mb-6"
             >
               <ChevronLeft className="w-4 h-4" />
-              {fromDashboard ? "Back to Portfolio" : "Back to Marketplace"}
+              {fromDashboard ? "Back to My Portfolio" : "Back to Marketplace"}
             </Link>
             <h1 className="text-4xl md:text-5xl font-headline font-bold text-primary tracking-tight mb-4">
               {listing.title}
@@ -84,19 +87,21 @@ export default function ListingDetails({ params }: { params: Promise<{ id: strin
               </div>
             </div>
           </div>
-          <div className="flex items-center gap-3">
-            <Button variant="outline" size="icon" className="rounded-xl h-12 w-12 border-slate-200 hover:bg-slate-50 shadow-sm">
-              <Share2 className="w-5 h-5" />
-            </Button>
-            <Button 
-              variant="outline" 
-              size="icon" 
-              onClick={() => setIsFavorite(!isFavorite)}
-              className={`rounded-xl h-12 w-12 border-slate-200 transition-all ${isFavorite ? 'bg-red-50 text-red-500 border-red-200' : 'hover:bg-slate-50'}`}
-            >
-              <Heart className={`w-5 h-5 ${isFavorite ? 'fill-current' : ''}`} />
-            </Button>
-          </div>
+          {!fromDashboard && (
+            <div className="flex items-center gap-3">
+              <Button variant="outline" size="icon" className="rounded-xl h-12 w-12 border-slate-200 hover:bg-slate-50 shadow-sm">
+                <Share2 className="w-5 h-5" />
+              </Button>
+              <Button 
+                variant="outline" 
+                size="icon" 
+                onClick={() => setIsFavorite(!isFavorite)}
+                className={`rounded-xl h-12 w-12 border-slate-200 transition-all ${isFavorite ? 'bg-red-50 text-red-500 border-red-200' : 'hover:bg-slate-50'}`}
+              >
+                <Heart className={`w-5 h-5 ${isFavorite ? 'fill-current' : ''}`} />
+              </Button>
+            </div>
+          )}
         </header>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 h-[400px] md:h-[600px] mb-16 animate-in fade-in zoom-in-95 duration-1000">
@@ -169,78 +174,131 @@ export default function ListingDetails({ params }: { params: Promise<{ id: strin
 
           <div className="lg:col-span-4">
             <div className="sticky top-28 bg-white border border-slate-50 p-10 rounded-[3rem] shadow-xl">
-              <div className="mb-8">
-                <div className="flex items-center gap-2 mb-3">
-                  <div className="w-2 h-2 rounded-full bg-green-500" />
-                  <span className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">Available Now</span>
-                </div>
-                <div className="flex items-baseline gap-2">
-                  <span className="text-5xl font-headline font-bold text-primary tracking-tight">${listing.price.toLocaleString()}</span>
-                  {listing.type === 'rent' && <span className="text-lg text-muted-foreground font-bold">/mo</span>}
-                </div>
-              </div>
+              {fromDashboard ? (
+                <div className="space-y-10">
+                  <div className="space-y-2">
+                    <span className="text-[10px] text-muted-foreground uppercase tracking-[0.4em] font-bold">Property Manager</span>
+                    <h3 className="text-3xl font-bold text-primary tracking-tight">Performance</h3>
+                  </div>
 
-              <div className="flex p-1 bg-slate-50 rounded-xl mb-8">
-                <button 
-                  onClick={() => setInquiryType('contact')}
-                  className={`flex-1 h-12 rounded-lg text-[10px] font-bold uppercase tracking-widest transition-all ${inquiryType === 'contact' ? 'bg-white text-primary shadow-sm' : 'text-muted-foreground opacity-60'}`}
-                >Inquiry</button>
-                <button 
-                  onClick={() => setInquiryType('visit')}
-                  className={`flex-1 h-12 rounded-lg text-[10px] font-bold uppercase tracking-widest transition-all ${inquiryType === 'visit' ? 'bg-white text-primary shadow-sm' : 'text-muted-foreground opacity-60'}`}
-                >Schedule Visit</button>
-              </div>
-
-              <form onSubmit={handleInquiry} className="space-y-6">
-                <div className="space-y-2">
-                  <label className="text-[10px] font-bold text-primary uppercase tracking-[0.3em] ml-1">Full Name</label>
-                  <Input 
-                    placeholder="Your Name" 
-                    required 
-                    className="bg-slate-50 border-none h-16 rounded-2xl px-8 font-bold text-lg" 
-                  />
-                </div>
-                <div className="space-y-2">
-                  <label className="text-[10px] font-bold text-primary uppercase tracking-[0.3em] ml-1">Phone Number</label>
-                  <div className="relative flex items-center bg-slate-50 rounded-2xl border-none">
-                    <div className="pl-8 flex items-center shrink-0">
-                      <span className="font-bold text-slate-400 text-lg">+216</span>
-                      <div className="w-px h-6 bg-slate-200 mx-4" />
+                  <div className="grid grid-cols-2 gap-6">
+                    <div className="p-6 bg-slate-50 rounded-[2rem] space-y-4">
+                      <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-sm">
+                        <Eye className="w-5 h-5 text-secondary" />
+                      </div>
+                      <div>
+                        <p className="text-2xl font-bold text-primary">{listing.views.toLocaleString()}</p>
+                        <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">Views</p>
+                      </div>
                     </div>
-                    <Input 
-                      type="tel" 
-                      placeholder="00 000 000" 
-                      required 
-                      className="h-16 flex-1 bg-transparent border-none font-bold text-lg pl-0" 
-                    />
+                    <div className="p-6 bg-slate-50 rounded-[2rem] space-y-4">
+                      <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-sm">
+                        <Users className="w-5 h-5 text-purple-500" />
+                      </div>
+                      <div>
+                        <p className="text-2xl font-bold text-primary">14</p>
+                        <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">Leads</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-8 bg-primary rounded-[2rem] text-white space-y-4 relative overflow-hidden">
+                    <div className="relative z-10">
+                      <TrendingUp className="w-8 h-8 text-secondary mb-4" />
+                      <h4 className="text-xl font-bold mb-2">Market Growth</h4>
+                      <p className="text-sm text-white/60 font-medium">Interest in this area has grown by 12% in the last 30 days.</p>
+                    </div>
+                    <div className="absolute top-0 right-0 w-32 h-32 bg-secondary/10 rounded-full -mr-16 -mt-16 blur-3xl" />
+                  </div>
+
+                  <div className="flex flex-col gap-4">
+                    <Button className="w-full h-16 rounded-2xl bg-primary text-white font-bold text-sm uppercase tracking-widest shadow-xl shadow-primary/10">Edit Property</Button>
+                    <Button variant="outline" className="w-full h-16 rounded-2xl border-slate-100 font-bold text-sm uppercase tracking-widest">Pause Listing</Button>
                   </div>
                 </div>
-                <div className="space-y-2">
-                  <label className="text-[10px] font-bold text-primary uppercase tracking-[0.3em] ml-1">Message</label>
-                  <Textarea 
-                    placeholder={inquiryType === 'contact' ? "I'm interested in this property..." : "I'd like to schedule a viewing on..."} 
-                    className="bg-slate-50 border-none rounded-2xl h-40 px-8 py-6 font-medium text-lg"
-                  />
-                </div>
-                <Button disabled={isSubmitting} className="w-full h-20 rounded-2xl bg-primary text-white font-bold text-lg gap-3 hover:scale-[1.01] transition-all shadow-xl shadow-primary/10">
-                  {isSubmitting ? <Loader2 className="w-5 h-5 animate-spin" /> : (
-                    <>
-                      {inquiryType === 'contact' ? 'Send Inquiry' : 'Request Visit'}
-                      <Send className="w-5 h-5" />
-                    </>
-                  )}
-                </Button>
-              </form>
+              ) : (
+                <div className="space-y-8">
+                  <div className="mb-4">
+                    <div className="flex items-center gap-2 mb-3">
+                      <div className="w-2 h-2 rounded-full bg-green-500" />
+                      <span className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">Available Now</span>
+                    </div>
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-5xl font-headline font-bold text-primary tracking-tight">${listing.price.toLocaleString()}</span>
+                      {listing.type === 'rent' && <span className="text-lg text-muted-foreground font-bold">/mo</span>}
+                    </div>
+                  </div>
 
-              <div className="mt-10 pt-10 border-t border-slate-50 flex items-center gap-4">
-                <div className="w-14 h-14 rounded-2xl bg-slate-50 overflow-hidden relative shadow-sm">
-                  <Image src="https://picsum.photos/seed/palm/100/100" alt="Agent" fill className="object-cover" />
+                  <div className="flex p-1 bg-slate-50 rounded-2xl mb-8">
+                    <button 
+                      onClick={() => setInquiryType('contact')}
+                      className={`flex-1 h-14 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all ${inquiryType === 'contact' ? 'bg-white text-primary shadow-sm' : 'text-muted-foreground opacity-60'}`}
+                    >Inquiry</button>
+                    <button 
+                      onClick={() => setInquiryType('visit')}
+                      className={`flex-1 h-14 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all ${inquiryType === 'visit' ? 'bg-white text-primary shadow-sm' : 'text-muted-foreground opacity-60'}`}
+                    >Schedule Visit</button>
+                  </div>
+
+                  <form onSubmit={handleInquiry} className="space-y-8">
+                    <div className="space-y-3">
+                      <label className="text-[10px] font-bold text-primary uppercase tracking-[0.3em] ml-1">Full Name</label>
+                      <div className="h-20 bg-slate-50/50 rounded-2xl flex items-center px-8 border-none focus-within:bg-white focus-within:shadow-sm transition-all">
+                        <Input 
+                          placeholder="Your Name" 
+                          required 
+                          className="h-full w-full bg-transparent font-bold text-lg text-primary placeholder:text-slate-400" 
+                        />
+                      </div>
+                    </div>
+                    
+                    <div className="space-y-3">
+                      <label className="text-[10px] font-bold text-primary uppercase tracking-[0.3em] ml-1">Phone Number</label>
+                      <div className="h-20 bg-slate-50/50 rounded-2xl flex items-center px-8 border-none focus-within:bg-white focus-within:shadow-sm transition-all">
+                        <div className="flex items-center shrink-0 mr-4">
+                          <span className="font-bold text-slate-400 text-lg">+216</span>
+                          <div className="w-px h-6 bg-slate-200 ml-4" />
+                        </div>
+                        <Input 
+                          type="tel" 
+                          placeholder="00 000 000" 
+                          required 
+                          className="h-full flex-1 bg-transparent font-bold text-lg text-primary placeholder:text-slate-300" 
+                        />
+                      </div>
+                    </div>
+
+                    <div className="space-y-3">
+                      <label className="text-[10px] font-bold text-primary uppercase tracking-[0.3em] ml-1">Message</label>
+                      <div className="bg-slate-50/50 rounded-2xl flex items-center px-8 py-6 border-none focus-within:bg-white focus-within:shadow-sm transition-all">
+                        <Textarea 
+                          placeholder={inquiryType === 'contact' ? "I'm interested in this property..." : "I'd like to schedule a viewing on..."} 
+                          className="bg-transparent min-h-[160px] font-medium text-lg text-primary placeholder:text-slate-400"
+                        />
+                      </div>
+                    </div>
+
+                    <Button disabled={isSubmitting} className="w-full h-20 rounded-full bg-[#0F172A] text-white font-bold text-xl gap-3 hover:scale-[1.01] transition-all shadow-[0_30px_60px_rgba(15,23,42,0.15)]">
+                      {isSubmitting ? <Loader2 className="w-5 h-5 animate-spin" /> : (
+                        <>
+                          {inquiryType === 'contact' ? 'Send Inquiry' : 'Request Visit'}
+                          <Send className="w-5 h-5" />
+                        </>
+                      )}
+                    </Button>
+                  </form>
+
+                  <div className="mt-10 pt-10 border-t border-slate-50 flex items-center gap-4">
+                    <div className="w-14 h-14 rounded-2xl bg-slate-50 overflow-hidden relative shadow-sm">
+                      <Image src="https://picsum.photos/seed/palm/100/100" alt="Agent" fill className="object-cover" />
+                    </div>
+                    <div>
+                      <p className="text-primary font-bold text-lg leading-none">Palm Group Realty</p>
+                      <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-[0.4em] mt-2">Property Manager</p>
+                    </div>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-primary font-bold text-lg leading-none">Palm Group Realty</p>
-                  <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-[0.4em] mt-2">Property Manager</p>
-                </div>
-              </div>
+              )}
             </div>
           </div>
         </div>
